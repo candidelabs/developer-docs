@@ -151,7 +151,7 @@ Response:
 
 | Field | Description |
 |-------|-------------|
-| `bridges` | Object keyed by bridge identifier (`across`, `oft`, `cctp`, or `same_chain`). Only the bridges currently available for the route appear, so the object can be empty. Each entry contains a `minAmount` in the smallest unit of the source token. A deposit below every bridge's minimum will not be forwarded |
+| `bridges` | Object keyed by bridge identifier (`across`, `oft`, `cctp`, `same_chain`, or `multi_hop`). A `multi_hop` entry covers the whole route, and its minimum is higher than a single bridge's. Only the bridges currently available for the route appear, so the object can be empty. Each entry contains a `minAmount` in the smallest unit of the source token. A deposit below every bridge's minimum will not be forwarded |
 
 ---
 
@@ -367,11 +367,13 @@ Response:
 
 | Field | Description |
 |-------|-------------|
-| `bridge` | Identifier of the bridge selected for this route: `"across"`, `"oft"`, `"cctp"`, or `"same_chain"` |
+| `bridge` | Identifier of the bridge selected for this route: `"across"`, `"oft"`, `"cctp"`, `"same_chain"`, or `"multi_hop"` for a route that takes more than one bridge. See [Multi-hop routes](#multi-hop-routes) |
 | `outputToken` | Token contract address on the destination chain |
 | `outputAmount` | Amount the recipient receives, in the smallest unit of the output token |
 | `relayerBotFee` | Relayer fee in smallest unit (source token decimals): the service fee plus the gas cost of the forward. Same-chain forwards have no service fee, so this is the gas cost only |
 | `bridgeProtocolFee` | Bridge protocol fee in smallest unit (source token decimals) |
+
+For a `multi_hop` route the figures cover the whole route: `outputAmount` is what the recipient finally receives, and the two fee fields are summed over the hops.
 
 To format `outputAmount` for display, look up the output token's decimals from [`forwarding_getRoutes`](#forwarding_getroutes) (the matching `destinationAddress` on the route's token list).
 
@@ -553,7 +555,7 @@ Every `Forward` is discriminated on `route` and carries a normalized `status`, r
 | Field | Description |
 |-------|-------------|
 | `forwardId` | Opaque round-trippable UUID. Pass it to [`forwarding_getForwardById`](#forwarding_getforwardbyid) for a targeted refresh |
-| `route` | `"across"`, `"layerzero"`, `"cctp"`, or `"same_chain"`. Omitted when `status` is `"unknown"` |
+| `route` | `"across"`, `"layerzero"`, `"cctp"`, `"same_chain"`, or `"multi_hop"`. Omitted when `status` is `"unknown"`. A forward quoted with bridge `oft` reports route `layerzero` |
 | `status` | Normalized delivery state: `"pending"`, `"delivered"`, `"failed"`, or `"unknown"`. `"unknown"` means the status could not be checked right now (for example the bridge provider did not respond): retry, and do not treat it as a failure |
 | `recipient` | Destination recipient address |
 | `sourceChainId` | Chain ID the deposit originated on |
@@ -566,6 +568,7 @@ Every `Forward` is discriminated on `route` and carries a normalized `status`, r
 | `refundTxHash` | Refund transaction hash, only set on Across forwards refunded to the sender |
 | `failureReason` | Set only when `status` is `"failed"`: `"refunded"`, `"expired"`, or `"reverted"` |
 | `providerSubStatus` | Raw upstream provider status string, for display or debugging |
+| `hops` | Present only when `route` is `"multi_hop"`. See [Multi-hop routes](#multi-hop-routes) |
 
 Route-specific fields, present only on the matching `route`:
 
@@ -580,6 +583,70 @@ Route-specific fields, present only on the matching `route`:
 | `messageHash` | `cctp` | Circle CCTP message hash |
 
 CCTP forwards top out at `"pending"`: Circle's attestation API only confirms the message was signed, not that the destination-chain mint executed. `same_chain` forwards are always `"delivered"` immediately, since there is no bridge: delivery is the source-tx confirmation itself.
+
+### Multi-hop routes
+
+Some routes take more than one bridge: the deposit is bridged to the same forwarding address on Arbitrum, then forwarded to the destination. These routes are reported as `multi_hop` and take longer than a single-bridge route. Read their minimums from [`forwarding_getMinimumAmount`](#forwarding_getminimumamount).
+
+A `multi_hop` deposit is returned as one `Forward` covering the whole route:
+
+| Field | On a `multi_hop` forward |
+|-------|--------------------------|
+| `forwardId` | The first hop's ID |
+| `route` | Always `"multi_hop"` |
+| `status` | The last hop's status once it exists. Before that, `"pending"`, unless the first hop failed |
+| `sourceChainId`, `sourceTxHash`, `sourceBlockTimestamp`, `sourceAddresses` | Where the deposit was made |
+| `recipient`, `destinationChainId` | The final recipient and destination chain |
+| `destinationTxHash` | Delivery on the destination chain. `null` until then |
+| `hops` | The first hop's `Forward`, then the second hop's once it exists. Each hop has its own `forwardId`, `route` (`"across"`, `"layerzero"`, or `"cctp"`), `status`, chain and transaction fields, and route-specific fields. `recipient`, `proxyAddress`, and `sourceAddresses` are not repeated per hop |
+
+```json
+{
+  "forwardId": "be71a789-...",
+  "route": "multi_hop",
+  "status": "pending",
+  "recipient": "0xbb77...ee1a",
+  "sourceChainId": 56,
+  "sourceTxHash": "0x644a...3a7d",
+  "sourceAddresses": [
+    { "address": "0x4cd0...bc31", "amount": "2999948241614944892" }
+  ],
+  "destinationChainId": 4217,
+  "destinationTxHash": null,
+  "proxyAddress": "0xb5c6...7dee",
+  "sourceBlockTimestamp": 1795903194,
+  "hops": [
+    {
+      "forwardId": "be71a789-...",
+      "route": "across",
+      "status": "delivered",
+      "sourceChainId": 56,
+      "sourceTxHash": "0x644a...3a7d",
+      "destinationChainId": 42161,
+      "destinationTxHash": "0x929b...3335",
+      "sourceBlockTimestamp": 1795903194,
+      "depositId": 1379468
+    },
+    {
+      "forwardId": "ab9a13a9-...",
+      "route": "layerzero",
+      "status": "pending",
+      "sourceChainId": 42161,
+      "sourceTxHash": "0xb73a...e90b",
+      "destinationChainId": 4217,
+      "sourceBlockTimestamp": 1795903209,
+      "guid": "0xafe0...0463",
+      "sourceEid": 30110,
+      "destinationEid": 30410,
+      "providerSubStatus": "INFLIGHT"
+    }
+  ]
+}
+```
+
+- The same forward is returned whichever hop is looked up: by recipient, by either hop's `sourceTxHash`, or by either hop's `forwardId`.
+- Several deposits can leave the intermediate chain in one transaction. Each is its own `multi_hop` forward, and their second hops share the same `forwardId`.
+- If the arrival on the intermediate chain cannot be matched to its first hop, the second hop is also listed as a forward of its own, with `sourceChainId` `42161`, and the `multi_hop` forward stays `"pending"`. That forward is then the record of the delivery.
 
 ---
 
@@ -749,13 +816,13 @@ interface EstimateResult {
   destinationChainId: number;
   outputToken: string;
   outputTokenSymbol: string;
-  bridge: string;                  // bridge identifier selected for the route
+  bridge: string;                  // "across" | "oft" | "cctp" | "same_chain" | "multi_hop"; treat as open
   outputAmount: string;            // smallest unit, output token decimals
   relayerBotFee: string;           // smallest unit, source token decimals
   bridgeProtocolFee: string;       // smallest unit, source token decimals
 }
 
-type ForwardRoute = "across" | "layerzero" | "cctp" | "same_chain";
+type ForwardRoute = "across" | "layerzero" | "cctp" | "same_chain" | "multi_hop";
 type ForwardStatus = "pending" | "delivered" | "failed" | "unknown";
 
 interface Forward {
@@ -785,6 +852,8 @@ interface Forward {
   sourceDomain?: number;
   destinationDomain?: number;
   messageHash?: string;
+  // present only when route is "multi_hop"; hops omit recipient, proxyAddress, sourceAddresses
+  hops?: Forward[];
 }
 
 interface ForwardsResult {
@@ -796,6 +865,19 @@ interface ForwardsResult {
 ---
 
 ## Changelog
+
+### 2026-11-30
+
+**Added**
+
+- New routes, delivered as [multi-hop routes](#multi-hop-routes):
+  - BSC USDT to Optimism USDT0 and Tempo USDT0
+  - Base USDT to Optimism USDT0 and Tempo USDT0
+  - Optimism USDT to Tempo USDT0
+  - Optimism USDT0 to Base USDT and BSC USDT
+  - Tempo USDT0 to Base USDT and BSC USDT
+- New `"multi_hop"` value for `bridge` in [`forwarding_estimateOutput`](#forwarding_estimateoutput), for the keys of `bridges` in [`forwarding_getMinimumAmount`](#forwarding_getminimumamount), and for `route` on the [`Forward` object](#the-forward-object).
+- New `hops` field on the [`Forward` object](#the-forward-object), present on `multi_hop` forwards.
 
 ### 2026-11-11
 
