@@ -644,8 +644,8 @@ A `multi_hop` deposit is returned as one `Forward` covering the whole route:
 }
 ```
 
-- The same forward is returned whichever hop is looked up: by recipient, by either hop's `sourceTxHash`, or by either hop's `forwardId`.
-- Several deposits can leave the intermediate chain in one transaction. Each is its own `multi_hop` forward, and their second hops share the same `forwardId`.
+- The `multi_hop` forward is returned when looking up by recipient, by the first hop's `sourceTxHash`, or by its own `forwardId` (the first hop's). Use that `forwardId` to poll one deposit.
+- Several deposits can leave the intermediate chain in one transaction. Each is its own `multi_hop` forward, and their second hops share the same `forwardId` and `sourceTxHash`. Looking up that `sourceTxHash` returns all of them; looking up that `forwardId` returns only the oldest.
 - If the arrival on the intermediate chain cannot be matched to its first hop, the second hop is also listed as a forward of its own, with `sourceChainId` `42161`, and the `multi_hop` forward stays `"pending"`. That forward is then the record of the delivery.
 
 ---
@@ -836,7 +836,7 @@ interface Forward {
   proxyAddress?: string;
   sourceBlockTimestamp?: number;   // unix seconds
   destinationChainId?: number;
-  destinationTxHash?: string;
+  destinationTxHash?: string | null; // null on a multi_hop forward until delivery
   refundTxHash?: string;
   failureReason?: string;          // "refunded" | "expired" | "reverted" | ...
   providerSubStatus?: string;
@@ -852,9 +852,11 @@ interface Forward {
   sourceDomain?: number;
   destinationDomain?: number;
   messageHash?: string;
-  // present only when route is "multi_hop"; hops omit recipient, proxyAddress, sourceAddresses
-  hops?: Forward[];
+  hops?: ForwardHop[];             // present only when route is "multi_hop"
 }
+
+// One hop of a multi_hop forward; fields shared by the whole route are not repeated
+type ForwardHop = Omit<Forward, "recipient" | "proxyAddress" | "sourceAddresses" | "hops">;
 
 interface ForwardsResult {
   forwards: Forward[];
