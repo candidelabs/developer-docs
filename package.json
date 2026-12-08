@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "prebuild": "npm run test:gas-policy-examples",
+    "prebuild": "npm run test:gas-policy-examples && node scripts/refresh-forwarding-routes.mjs --if-configured",
     "build": "docusaurus build && node scripts/fix-markdown-links.js && node scripts/compact-markdown-tables.js && node scripts/check-page-sizes.js",
     "test:markdown-links": "node --test scripts/fix-markdown-links.test.js",
     "test:markdown-tables": "node --test scripts/compact-markdown-tables.test.js",

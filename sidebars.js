@@ -32,6 +32,11 @@ const sidebars = {
         },
         {
           type: "doc",
+          id: "forwarding-address/supported-chains-and-tokens",
+          label: "Supported Chains and Tokens"
+        },
+        {
+          type: "doc",
           id: "forwarding-address/integration-guide",
           label: "Integration Guide"
         },

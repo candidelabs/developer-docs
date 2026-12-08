@@ -1,0 +1,21 @@
+---
+title: Supported Chains and Tokens
+description: Look up Forwarding Address deposit tokens by source and destination chain, or download route data with chain IDs and token contract addresses.
+---
+
+import catalog from '@site/static/data/forwarding-address-routes.json';
+import ForwardingRoutes from '@site/src/components/ForwardingRoutes';
+
+# Supported Chains and Tokens
+
+Choose where your users receive funds. Each row shows which token they can deposit on the source chain and which token arrives on the destination chain.
+
+<ForwardingRoutes />
+
+## Route data
+
+<p>Last verified against the Forwarding Address API on <time dateTime={catalog.asOf}>{catalog.asOf.slice(0, 10)} at {catalog.asOf.slice(11, 16)} UTC</time>.</p>
+
+<a href="/data/forwarding-address-routes.json">Download the route catalog as JSON</a> for chain IDs, deposit token decimals, and token contract addresses on both chains.
+
+Before offering a deposit, call [`forwarding_getRoutes`](./api-reference.mdx#forwarding_getroutes) with the source chain ID and match the destination chain ID and source token contract address. Availability can change with bridge support.

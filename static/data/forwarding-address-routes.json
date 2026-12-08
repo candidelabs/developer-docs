@@ -1,0 +1,1322 @@
+{
+  "source": "forwarding_getRoutes",
+  "asOf": "2026-12-08T14:22:49.734Z",
+  "routes": [
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "destinationAddress": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destinationAddress": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0x55d398326f99059ff775485246999027b3197955",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destinationAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "destinationAddress": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destinationAddress": "0x20c000000000000000000000b9537d11c60e8b50",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 1,
+      "sourceChainName": "ethereum",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "destinationAddress": "0x40461291347e1ecbb09499f3371d3f17f10d7159",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "USDT-OP",
+          "address": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "USDT-OP",
+          "address": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+          "destinationAddress": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "destinationAddress": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0x55d398326f99059ff775485246999027b3197955",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "USDT-OP",
+          "address": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "destinationAddress": "0x20c000000000000000000000b9537d11c60e8b50",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT-OP",
+          "address": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "USDT-OP",
+          "address": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 10,
+      "sourceChainName": "optimism",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "USDT-OP",
+          "address": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 18
+        },
+        {
+          "symbol": "BUSDT",
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "BUSDT",
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "destinationAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "decimals": 18
+        },
+        {
+          "symbol": "BUSDT",
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "destinationAddress": "0x55d398326f99059ff775485246999027b3197955",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 18
+        },
+        {
+          "symbol": "BUSDT",
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "destinationAddress": "0x20c000000000000000000000b9537d11c60e8b50",
+          "decimals": 18
+        },
+        {
+          "symbol": "BUSDT",
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "BUSDT",
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 56,
+      "sourceChainName": "bsc",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 18
+        },
+        {
+          "symbol": "BUSDT",
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 18
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+          "destinationAddress": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "destinationAddress": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0x55d398326f99059ff775485246999027b3197955",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "destinationAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+          "destinationAddress": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "destinationAddress": "0x20c000000000000000000000b9537d11c60e8b50",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 137,
+      "sourceChainName": "polygon",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+          "destinationAddress": "0x40461291347e1ecbb09499f3371d3f17f10d7159",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "USDC.e",
+          "address": "0x20c000000000000000000000b9537d11c60e8b50",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 6
+        },
+        {
+          "symbol": "pathUSD",
+          "address": "0x20c0000000000000000000000000000000000000",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "USDC.e",
+          "address": "0x20c000000000000000000000b9537d11c60e8b50",
+          "destinationAddress": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "decimals": 6
+        },
+        {
+          "symbol": "pathUSD",
+          "address": "0x20c0000000000000000000000000000000000000",
+          "destinationAddress": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDC.e",
+          "address": "0x20c000000000000000000000b9537d11c60e8b50",
+          "destinationAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0x55d398326f99059ff775485246999027b3197955",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "USDC.e",
+          "address": "0x20c000000000000000000000b9537d11c60e8b50",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 6
+        },
+        {
+          "symbol": "pathUSD",
+          "address": "0x20c0000000000000000000000000000000000000",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDC.e",
+          "address": "0x20c000000000000000000000b9537d11c60e8b50",
+          "destinationAddress": "0x20c000000000000000000000b9537d11c60e8b50",
+          "decimals": 6
+        },
+        {
+          "symbol": "pathUSD",
+          "address": "0x20c0000000000000000000000000000000000000",
+          "destinationAddress": "0x20c0000000000000000000000000000000000000",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "USDC.e",
+          "address": "0x20c000000000000000000000b9537d11c60e8b50",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 6
+        },
+        {
+          "symbol": "pathUSD",
+          "address": "0x20c0000000000000000000000000000000000000",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 4217,
+      "sourceChainName": "tempo",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "USDC.e",
+          "address": "0x20c000000000000000000000b9537d11c60e8b50",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 6
+        },
+        {
+          "symbol": "pathUSD",
+          "address": "0x20c0000000000000000000000000000000000000",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0x20c00000000000000000000014f22ca97301eb73",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "B-USDT",
+          "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "destinationAddress": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "decimals": 6
+        },
+        {
+          "symbol": "B-USDT",
+          "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "destinationAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "B-USDT",
+          "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "destinationAddress": "0x20c000000000000000000000b9537d11c60e8b50",
+          "decimals": 6
+        },
+        {
+          "symbol": "B-USDT",
+          "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "B-USDT",
+          "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "destinationAddress": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "B-USDT",
+          "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 8453,
+      "sourceChainName": "base",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "B-USDT",
+          "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193",
+          "destinationAddress": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0x55d398326f99059ff775485246999027b3197955",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193",
+          "destinationAddress": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193",
+          "destinationAddress": "0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 9745,
+      "sourceChainName": "plasma",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193",
+          "destinationAddress": "0x40461291347e1ecbb09499f3371d3f17f10d7159",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 1,
+      "destinationChainName": "ethereum",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "destinationAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x40461291347e1ecbb09499f3371d3f17f10d7159",
+          "destinationAddress": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 10,
+      "destinationChainName": "optimism",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "destinationAddress": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0x01bff41798a0bcf287b996046ca68b395dbc1071",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 56,
+      "destinationChainName": "bsc",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0x55d398326f99059ff775485246999027b3197955",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "destinationAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 137,
+      "destinationChainName": "polygon",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "destinationAddress": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x40461291347e1ecbb09499f3371d3f17f10d7159",
+          "destinationAddress": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 4217,
+      "destinationChainName": "tempo",
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "destinationAddress": "0x20c000000000000000000000b9537d11c60e8b50",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0x20c00000000000000000000014f22ca97301eb73",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 8453,
+      "destinationChainName": "base",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "destinationAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 9745,
+      "destinationChainName": "plasma",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "sourceChainId": 42161,
+      "sourceChainName": "arbitrum",
+      "destinationChainId": 42161,
+      "destinationChainName": "arbitrum",
+      "tokens": [
+        {
+          "symbol": "USDT0",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "destinationAddress": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "destinationAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "decimals": 6
+        },
+        {
+          "symbol": "XAUT0",
+          "address": "0x40461291347e1ecbb09499f3371d3f17f10d7159",
+          "destinationAddress": "0x40461291347e1ecbb09499f3371d3f17f10d7159",
+          "decimals": 6
+        }
+      ]
+    }
+  ]
+}
