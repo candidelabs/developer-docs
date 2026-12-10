@@ -1,0 +1,110 @@
+---
+slug: post-quantum-accounts
+title: "Preparing accounts for post-quantum signatures"
+description: What Ethereum is changing about account signatures, what each kind of wallet has to build, and what to tell users
+image: "/img/posters/post-quantum-accounts.jpg"
+authors: [marc, andrew, sherif]
+tags: [post-quantum, safe, passkeys, eip-7702, recovery]
+---
+
+# Preparing accounts for post-quantum signatures
+
+import ThemedImage from "@theme/ThemedImage";
+import useBaseUrl from "@docusaurus/useBaseUrl";
+
+Ethereum plans to give accounts a new kind of key and a way to switch off the old one. As far as we know today, there is no plan that moves accounts on its own, so wallets will have to ship software updates and tell users when it is time to act.
+
+{/* truncate */}
+
+## What is changing
+
+If elliptic curves break, whether by a quantum computer or by better mathematics, a private key can be computed from its public key, and an account's public key is onchain from its first signature. This covers secp256k1, the curve behind EOAs and Safe owners, and P-256, the curve behind passkeys.
+
+Nobody knows when this happens, and cryptographers disagree. The Ethereum Foundation [made the transition its top priority](https://blog.ethereum.org/2026/12/08/pqai-2) on 8 December 2026, while saying that the precise forms of the threat have not emerged.
+
+The proposed signature scheme is [leanSPHINCS](https://github.com/ethereum/lean-sphincs), whose security rests on hash functions only. A signature is several kilobytes, against 65 bytes for ECDSA. The parameters are due to be frozen on 11 December 2026. For existing EOAs, [EIP-7851](https://ethereum-magicians.org/t/eip-7851-code-controlled-eoa-delegation/22344) lets an account keep its address while it hands control to wallet code and permanently disables its ECDSA key. It is opt-in: each account has to take this step itself.
+
+Both are proposed for the Hegotá upgrade. The Ethereum Foundation favors mainnet in Q1 2027. Smart accounts on ERC-4337 verify signatures in contract code, so they can adopt a new scheme without waiting for Hegotá.
+
+## What each wallet has to do
+
+<ThemedImage
+  alt="What changes for each account type: an EOA or EIP-7702 account either moves assets to a post-quantum smart account with a new address, or after Hegotá switches off its old key and keeps its address. A Safe swaps its owners for post-quantum signers and keeps its address. For a Safe with a passkey, the path is still in research."
+  sources={{
+    light: useBaseUrl("/img/wallet/post-quantum/overview-light.png"),
+    dark: useBaseUrl("/img/wallet/post-quantum/overview-dark.png"),
+  }}
+/>
+
+### EOA and EIP-7702 wallets
+
+EOA wallets have two routes for their users:
+
+1. Move assets to a post-quantum smart account, which has a new address.
+2. Wait for the Hegotá upgrade and retire the key in place.
+
+<ThemedImage
+  alt="The two routes for an EOA: moving assets to a post-quantum smart account with a new key and a new address, or, after Hegotá, keeping the same account and address with the old key switched off."
+  sources={{
+    light: useBaseUrl("/img/wallet/post-quantum/eoa-routes-light.png"),
+    dark: useBaseUrl("/img/wallet/post-quantum/eoa-routes-dark.png"),
+  }}
+/>
+
+In both cases the wallet builds a migration flow and gets every user onto a release that has it. The message for users is that an account upgrade is coming and their address may change.
+
+[EIP-7702 accounts](/wallet/guides/getting-started-eip-7702/) are in the same position, because the original key keeps full control of the account whatever keys are added on top.
+
+### Safe accounts
+
+A Safe keeps its address. Each owner is swapped for a signer contract that checks a post-quantum signature. The new signer is added first, and the account requires both the old key and the new one for a transition period. Safe [describes this path](https://x.com/safe/status/2129947381273612686) and says it is working on a production path for existing Safes to migrate. An account is as weak as its weakest path, so the swap has to cover every ECDSA key with authority over the account: the keys of owners, modules and guardians. Users approve a signer update and keep their address and balances.
+
+<ThemedImage
+  alt="A Safe today, with owners on old keys, and after the transition, with each owner replaced by a post-quantum signer. The address is the same."
+  sources={{
+    light: useBaseUrl("/img/wallet/post-quantum/safe-update-light.png"),
+    dark: useBaseUrl("/img/wallet/post-quantum/safe-update-dark.png"),
+  }}
+/>
+
+### Passkeys
+
+A passkey is an elliptic-curve key, and its public key is onchain from the day it is added as an owner. It still protects against phishing and leaked seed phrases, and, like an EOA key, it does nothing against a broken curve.
+
+Fixing this needs no change to the Safe account or its ERC-4337 module. A Safe owner is any contract that implements ERC-1271, so a post-quantum signer can be added or swapped in with an owner change, and the account keeps its address. What is not settled is where the post-quantum key lives on a phone. As of December 2026, Apple, Google and Microsoft have not announced passkeys with post-quantum signatures. Verifying an ML-DSA passkey in contract code takes more gas than the ERC-4337 mempool allows for validation, and the hash-based signer contracts that exist for Safe are unaudited. So we do not recommend a specific signer yet.
+
+### Recovery
+
+The [Social Recovery Module](/wallet/plugins/recovery-with-guardians/) contract needs no change, because it already accepts a guardian that is a contract with any signature scheme. The exposure is the guardians, which are elliptic-curve keys today. Each one has to be updated, so users need to hear that their recovery contacts must update their own wallets too.
+
+<ThemedImage
+  alt="A Safe today, with guardians on old keys, and after the update, with each guardian updated. The address is the same."
+  sources={{
+    light: useBaseUrl("/img/wallet/post-quantum/recovery-guardians-light.png"),
+    dark: useBaseUrl("/img/wallet/post-quantum/recovery-guardians-dark.png"),
+  }}
+/>
+
+The Candide [guardian](/wallet/plugins/add-candide-guardian/) is a smart account with an elliptic-curve signer. We will update its signer and its address will not change, so wallets that already added it do not need to change anything.
+
+### Hosted signers and key splitting
+
+Hosted signers such as Fireblocks, Turnkey and Privy, and Shamir key splitting, protect where a key is kept. The mathematics behind the key is the same, so these wallets migrate like everyone else. If the hosted key is an owner of a smart account, the wallet can swap it without waiting for the provider. If it is the EOA that holds the funds, the wallet depends on the provider's roadmap and should ask for it.
+
+## If a break comes before accounts have moved
+
+If a break comes before an account has moved, nothing in Ethereum's current plans recovers it. Emergency designs have been proposed, such as [freezing accounts and letting users prove they know their seed phrase](https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901), but none is agreed, none would cover passkeys or hosted keys, and funds could stay frozen for a long time. Tell users to keep their seed phrases safe as cheap insurance, and do not plan around a rescue.
+
+Bunker mode is an option today: keep funds in an account whose public key has never appeared onchain. That is an EOA address that has never signed anything, or a smart account whose owners have never signed. The protection ends with the first signature, so the key has to change every time it is used, and it assumes a key cannot be broken in the seconds between broadcast and inclusion.
+
+## What Candide is working on
+
+Today we are researching, exploring and building post-quantum smart accounts: Safe accounts whose owners are post-quantum signers, usable over ERC-4337 without waiting for Hegotá. We are measuring what the larger signatures cost in gas and whether they fit ERC-4337 limits, and we will publish the numbers. We are also exploring a bunker mode for Safe accounts, where the owner rotates after every signature.
+
+In the short term we will release tooling that moves users from existing accounts to post-quantum smart accounts, including an emergency path so wallets can move users quickly if a break looks close. We will also work out the path for passkey accounts, update the signer of the Candide guardian, and prepare our paymaster for the new signatures.
+
+In the long term we will support what arrives with Hegotá: frame transactions for smart accounts, and retirement of the ECDSA key for EOA and EIP-7702 accounts.
+
+We will release early so wallets can integrate and test, and we will recommend something for production only once it is audited.
+
+If you are planning this work for your wallet, [get in touch](https://www.candide.dev/contact).
