@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 const catalogPath = fileURLToPath(new URL("../static/data/forwarding-address-routes.json", import.meta.url));
 const addressPattern = /^0x[0-9a-f]{40}$/i;
+const tronChainId = 728126428;
+const tronAddressPattern = /^T[1-9A-HJ-NP-Za-km-z]{33}$/;
 
 function publicRoute(route, sourceChainId) {
   const { sourceChainName, destinationChainId, destinationChainName } = route;
@@ -13,9 +15,10 @@ function publicRoute(route, sourceChainId) {
       !Array.isArray(route.tokens) || !route.tokens.length) {
     throw new Error(`Invalid route for source chain ${sourceChainId}`);
   }
+  const destinationPattern = destinationChainId === tronChainId ? tronAddressPattern : addressPattern;
   const tokens = route.tokens.map(({ symbol, address, destinationAddress, decimals }) => {
     if (typeof symbol !== "string" || !symbol || !addressPattern.test(address) ||
-        !addressPattern.test(destinationAddress) || !Number.isInteger(decimals) || decimals < 0 || decimals > 255) {
+        !destinationPattern.test(destinationAddress) || !Number.isInteger(decimals) || decimals < 0 || decimals > 255) {
       throw new Error(`Invalid token for route ${sourceChainId} to ${destinationChainId}`);
     }
     return { symbol, address, destinationAddress, decimals };

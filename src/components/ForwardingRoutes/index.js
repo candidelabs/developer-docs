@@ -6,7 +6,7 @@ import useIsBrowser from "@docusaurus/useIsBrowser";
 import catalog from "@site/static/data/forwarding-address-routes.json";
 import styles from "./styles.module.css";
 
-const chainImages = { 1: "1.png", 10: "10.png", 56: "56.png", 137: "137.png", 4217: "4217.png", 8453: "8453.png", 9745: "9745.svg", 42161: "42161.png" };
+const chainImages = { 1: "1.png", 10: "10.png", 56: "56.png", 137: "137.png", 4217: "4217.png", 8453: "8453.png", 9745: "9745.svg", 42161: "42161.png", 728126428: "728126428.svg" };
 const tokenImages = {
   USDC: "usdc-logo.svg", "USDC.e": "usdc-logo.svg", USDT: "usdt-logo.svg",
   "B-USDT": "usdt-logo.svg", "USDT-OP": "usdt-logo.svg", BUSDT: "busdt-logo.png",
@@ -31,6 +31,8 @@ const symbols = new Map();
 function tokenKey(id, address) {
   return `${id}:${address.toLowerCase()}`;
 }
+// Tron is a destination only, so its token never appears as a source token in the catalog.
+symbols.set(tokenKey(728126428, "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"), "USDT");
 for (const route of catalog.routes) {
   if (!destinations.has(route.destinationChainId)) {
     destinations.set(route.destinationChainId, { id: route.destinationChainId, name: chainName(route.destinationChainName), routes: [] });
