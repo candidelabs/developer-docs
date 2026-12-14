@@ -20,7 +20,7 @@ The API uses JSON-RPC 2.0 over HTTP POST with `Content-Type: application/json`, 
 https://api.candide.dev/forwarder/v3/<team-api-key>
 ```
 
-Addresses and hashes are accepted in any casing. Responses return them lowercased, so compare addresses case-insensitively. Amounts are strings in the token's smallest unit. Optional response fields are omitted when they have no value, unless a method documents `null`.
+Addresses and hashes are accepted in any casing. Responses return them lowercased, so compare addresses case-insensitively. Addresses on Tron are the exception: see [Tron destinations](#tron-destinations). Amounts are strings in the token's smallest unit. Optional response fields are omitted when they have no value, unless a method documents `null`.
 
 ## Authentication
 
@@ -104,7 +104,7 @@ Token fields:
 | `address` | Token contract address on the source chain |
 | `symbol` | Human-readable token symbol |
 | `decimals` | Token decimal places (source chain) |
-| `destinationAddress` | Token contract address on the destination chain. Use this when verifying arrival or displaying the output token |
+| `destinationAddress` | Token contract address on the destination chain. Use this when verifying arrival or displaying the output token. Base58 `T...` on [Tron](#tron-destinations) |
 | `feeBps` | Service fee in basis points (20 = 0.2%). `0` on same-chain routes |
 
 ---
@@ -167,7 +167,7 @@ Parameters:
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `recipient` | `address` | Yes | Destination address that receives forwarded tokens |
+| `recipient` | `address` | Yes | Destination address that receives forwarded tokens. For a [Tron destination](#tron-destinations), the base58 `T...` address |
 | `custodialWithdrawer` | `address` | Yes | Emergency recovery address that can withdraw stuck funds after a timelock. For most integrations, use the platform's address. See [custodialWithdrawer](./integration-guide.mdx#the-custodialwithdrawer-role) |
 | `destinationChainId` | `number` | Yes | Target chain ID where assets will be delivered |
 | `salt` | `bytes32` | No | Optional 32-byte hex value. Use different salts to generate multiple forwarding addresses for the same recipient |
@@ -213,13 +213,13 @@ Key behaviors:
 - Idempotent: calling again resets the TTL. Use this to keep an address active.
 - TTL-based: monitoring expires after the TTL. The address must be reactivated to resume forwarding.
 - Reusable: call activate again after expiration.
-- Same-chain forwarding: the destination chain is automatically included in the monitored set. You do not need to pass it in `sourceChainIds` to accept deposits on the destination chain itself.
+- Same-chain forwarding: the destination chain is automatically included in the monitored set. You do not need to pass it in `sourceChainIds` to accept deposits on the destination chain itself. This does not apply to a [Tron destination](#tron-destinations).
 
 Parameters:
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `recipient` | `address` | Yes | Destination recipient address |
+| `recipient` | `address` | Yes | Destination recipient address. For a [Tron destination](#tron-destinations), the base58 `T...` address |
 | `custodialWithdrawer` | `address` | Yes | Withdrawal-authorized address. See [custodialWithdrawer](./integration-guide.mdx#the-custodialwithdrawer-role) |
 | `destinationChainId` | `number` | Yes | Target chain ID |
 | `sourceChainIds` | `number[]` | Yes | Array of source chain IDs to activate monitoring on |
@@ -370,7 +370,7 @@ Response:
 | Field | Description |
 |-------|-------------|
 | `bridge` | Identifier of the bridge selected for this route: `"across"`, `"oft"`, `"cctp"`, `"same_chain"`, or `"multi_hop"` for a route that takes more than one bridge. See [Multi-hop routes](#multi-hop-routes) |
-| `outputToken` | Token contract address on the destination chain |
+| `outputToken` | Token contract address on the destination chain. Base58 `T...` on [Tron](#tron-destinations) |
 | `outputAmount` | Amount the recipient receives, in the smallest unit of the output token |
 | `relayerBotFee` | Relayer fee in smallest unit (source token decimals): the service fee plus the gas cost of the forward. Same-chain forwards have no service fee, so this is the gas cost only |
 | `bridgeProtocolFee` | Bridge protocol fee in smallest unit (source token decimals) |
@@ -397,7 +397,7 @@ Parameters:
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `recipient` | `address` | Yes | Destination recipient address |
+| `recipient` | `address` | Yes | Destination recipient address. For a [Tron destination](#tron-destinations), the base58 `T...` address |
 | `destinationChainId` | `number` | Yes | Destination chain ID |
 | `pageSize` | `number` | No | Maximum number of forwards to return, from 1 to 500. Defaults to 100 |
 | `cursor` | `string` | No | The `nextCursor` of the previous response, passed back unchanged, to fetch the next page |
@@ -566,7 +566,7 @@ Every `Forward` is discriminated on `route` and carries a normalized `status`, r
 | `proxyAddress` | Forwarding address the deposit was sent to (present once known) |
 | `sourceBlockTimestamp` | Unix timestamp (seconds) of the source block (present once known) |
 | `destinationChainId` | Destination chain ID (present once known) |
-| `destinationTxHash` | Delivery transaction hash on the destination chain (present once known) |
+| `destinationTxHash` | Delivery transaction hash on the destination chain (present once known). On [Tron](#tron-destinations), the transaction ID without a `0x` prefix |
 | `refundTxHash` | Refund transaction hash, only set on Across forwards refunded to the sender |
 | `failureReason` | Set only when `status` is `"failed"`: `"refunded"`, `"expired"`, or `"reverted"` |
 | `providerSubStatus` | Raw upstream provider status string, for display or debugging |
@@ -724,7 +724,15 @@ Request:
 }
 ```
 
-The result contains the four fields of [`forwarding_getDeployParams`](#forwarding_getdeployparams) plus `recipient`, `custodialWithdrawer`, `destinationChainId`, and `salt`. An address the service does not know returns error `-32005`.
+The result contains the four fields of [`forwarding_getDeployParams`](#forwarding_getdeployparams) plus `recipient`, `custodialWithdrawer`, `destinationChainId`, and `salt`. For a [Tron destination](#tron-destinations), `recipient` is the 20-byte `0x` form of the address. An address the service does not know returns error `-32005`.
+
+---
+
+## Tron destinations
+
+Tron (`destinationChainId` `728126428`) is a destination only, receiving USDT. It cannot be passed in `sourceChainIds`.
+
+Addresses on Tron use the base58 `T...` form in requests and responses: `recipient`, the token's `destinationAddress`, and `outputToken`. They are case-sensitive and are not lowercased. A `0x` recipient for a Tron destination returns error `-32602`. Addresses on other chains stay `0x`, including the forwarding address and `custodialWithdrawer`.
 
 ---
 
@@ -869,6 +877,12 @@ interface ForwardsResult {
 ---
 
 ## Changelog
+
+### 2026-12-14
+
+**Added**
+
+- Tron (chain ID `728126428`) as a destination chain, receiving USDT. Deposits are accepted in USDT on Ethereum, Optimism, Base and BSC, and in USDT0 on Arbitrum, Polygon, Plasma, Optimism and Tempo. Addresses on Tron use the base58 `T...` form: see [Tron destinations](#tron-destinations).
 
 ### 2026-11-30
 
