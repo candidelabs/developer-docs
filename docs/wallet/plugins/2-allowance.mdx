@@ -12,6 +12,8 @@ import TabItem from "@theme/TabItem";
 
 The Safe Allowance Module lets account owners delegate specific token spending rights to other accounts or contracts. Unlike standard ERC-20 approvals, this module enforces on-chain limits per delegate: one-time budgets, recurring allowances that auto-reset, and expiration controls.
 
+A delegate's key is not post-quantum, and the module accepts only ECDSA signatures from a delegate. See [Preparing accounts for post-quantum signatures](/blog/post-quantum-accounts#safe-accounts).
+
 ## What You'll Build
 
 By the end of this guide, you'll have:
