@@ -12,7 +12,7 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 
 A smart account is a contract that does what its owners' signatures authorize. The contract is usually the same open, audited code in every setup, so it doesn't decide whether a wallet is custodial. The owner keys do: who holds them, and who has to take part when they sign.
 
-This page gives a test you can apply to any signer setup, shows how common setups do on it, and ends with the setup we recommend.
+This page gives a test you can apply to any signer setup, shows how common setups do on it, and ends with how to set up an account today.
 
 ## The Test
 
@@ -41,7 +41,7 @@ For [EIP-7702 accounts](/wallet/guides/getting-started-eip-7702/), the original 
 
 ## Onchain Passkeys
 
-Candide recommends onchain passkeys as the main signer for user accounts.
+We no longer recommend a main signer while post-quantum signers for Safe are being finalized. A passkey remains a self-custodial option today, with recovery enabled: see [Passkeys and post-quantum security](/wallet/plugins/passkeys/#passkeys-and-post-quantum-security).
 
 The user's authenticator creates the passkey, and the user signs with Face ID, a fingerprint or the device PIN. The Safe verifies the signature onchain through the [passkey module](/wallet/plugins/passkeys/). No server takes part in signing, including Candide's, so both questions in the test get the right answer.
 
@@ -69,10 +69,10 @@ Some providers describe this setup as non-custodial because no single party hold
 
 ## Recommended Setup
 
-A smart account can have several owners and a recovery module, so a key can play different roles in it. For a consumer wallet, we recommend a passkey as the account's single owner, and a [recovery module](/wallet/plugins/recovery-with-guardians/) with three guardians and a threshold of 2.
+A smart account can have several owners and a recovery module, so a key can play different roles in it. For a consumer wallet, we recommend a single owner the user holds, and a [recovery module](/wallet/plugins/recovery-with-guardians/) with three guardians and a threshold of 2. The owner can be a passkey today. Recovery is also what lets it be replaced by a post-quantum signer later.
 
 <ThemedImage
-  alt="Every day, the user signs with a passkey, and only that passkey can move funds in the Safe. If the passkey is lost, any two of three guardians (Candide by email code, the wallet by SMS code, a recovery contact) approve a new passkey, followed by a waiting period that the current owner can cancel while they can still sign. The drawing shows a synced passkey. For a device-bound passkey, the wallet's check is a PIN with a limit on guesses, or another factor the user knows."
+  alt="Every day, the user signs on their device with a key they hold, and only that key can move funds in the Safe. If the key is lost, any two of three guardians (Candide by email code, the wallet by SMS code, a recovery contact) approve a new key, followed by a waiting period that the current owner can cancel while they can still sign."
   sources={{
     light: useBaseUrl("/img/wallet/recommended-setup-light.png"),
     dark: useBaseUrl("/img/wallet/recommended-setup-dark.png"),
@@ -81,7 +81,7 @@ A smart account can have several owners and a recovery module, so a key can play
 
 | Role | Held by | Can | Can't |
 |---|---|---|---|
-| Owner (passkey) | The user | Move funds. Cancel a recovery. | No restrictions |
+| Owner | The user | Move funds. Cancel a recovery. | No restrictions |
 | Candide guardian | Candide | Approve a recovery, after a code sent to the user's email | Move funds. Recover the account alone. |
 | Wallet guardian | Your backend | Approve a recovery, after a second factor other than email | Move funds. Recover the account alone. |
 | Recovery contact | A person the user chooses | Approve a recovery, after confirming the request comes from the user | Move funds. Recover the account alone. |
