@@ -9,7 +9,7 @@ keywords: [calibur, passkeys, webauthn, eip-7702, authentication, biometric]
 Calibur supports WebAuthn passkeys (Face ID, fingerprint, security keys) as secondary signers. This guide shows how to register a passkey on a Calibur account and use it to sign a transaction.
 
 :::warning P-256 signatures are not post-quantum
-Passkeys today sign with P-256 (secp256r1), an elliptic curve, and the root key of the EOA is ECDSA. Neither algorithm is post-quantum. This is a limit of the algorithm, not of passkeys. Existing keys keep working. See [Passkeys and post-quantum security](/wallet/plugins/passkeys/#passkeys-and-post-quantum-security).
+Passkeys registered on a Calibur account sign with P-256 (secp256r1), an elliptic curve, and the root key of the EOA is ECDSA. Neither algorithm is post-quantum. This is a limit of the algorithm, not of passkeys. Existing keys keep working. See [Passkeys and post-quantum security](/wallet/plugins/passkeys/#passkeys-and-post-quantum-security).
 :::
 
 Key points to understand before starting:
