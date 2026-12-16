@@ -14,7 +14,11 @@ Passkeys secure on-chain smart accounts using **fingerprint**, **face recognitio
 
 Passkeys replace traditional seed phrase backups in Ethereum wallets. Unlike the secp256k1 curve used for Externally Owned Accounts (EOAs), Passkeys use the **secp256r1** curve. These keys leverage device secure enclave cryptography, built on the WebAuthn standard using public-key cryptography developed by the FIDO Alliance (Apple, Google, Microsoft, and others).
 
-Safe Passkeys contracts are developed by the Safe Protocol Team. The contracts and audits are available in the [Safe-Modules repository](https://github.com/safe-global/safe-modules/tree/main/modules/passkey). Deployment addresses can be found on our [contract deployment](/wallet/technical-reference/deployments/#safe-passkeys) page.
+Safe Passkeys contracts are developed by the Safe Protocol Team. The contracts and audits are available in the [Safe-Modules repository](https://github.com/safe-fndn/safe-modules/tree/21b362b54c1f1aff64fa5aec573dea1bbeaabb0a/modules/passkey). Deployment addresses can be found on our [contract deployment](/wallet/technical-reference/deployments/#safe-passkeys) page.
+
+:::warning Post-quantum notice
+Passkeys today sign with P-256 (secp256r1), which is not post-quantum. Existing passkey accounts keep working, and no break of P-256 has been published. If you are building now, enable recovery and make sure an account's owner can be replaced: see [Passkeys and post-quantum security](#passkeys-and-post-quantum-security).
+:::
 
 #### What You'll Build
 
@@ -534,6 +538,30 @@ const isSignatureValid: boolean =
 ```
 
 For a complete example to sign and verify message, run the repo [safe-passkeys-sign-and-verify-message](https://github.com/Sednaoui/safe-passkeys-sign-and-verify-message)
+
+## Passkeys and post-quantum security
+
+Passkeys today sign with P-256 (secp256r1), an elliptic curve. In December 2026 the US government and two AI labs said weaknesses had been found in some widely used cryptography, without naming an algorithm, and described them as not an immediate threat. As a precaution, Ethereum and Safe are moving accounts to post-quantum signatures, and Safe has stopped maintaining its passkey module.
+
+The limit is the signature algorithm, not passkeys. The passkey standard is not tied to P-256: a post-quantum algorithm, ML-DSA, has been standardized for it, and the [first password managers](https://1password.com/blog/post-quantum-passkeys) have started to support it. We expect Apple, Google and Microsoft to follow, though none has announced a date. An existing passkey keeps its P-256 key, so accounts that use one still need an owner change.
+
+### What this means today
+
+- Passkey accounts keep working. The deployed contracts are unchanged, and Ethereum will continue to verify P-256.
+- No break of P-256 has been published.
+- Passkey owners that sign with P-256 are not post-quantum. Plan for an owner change.
+- Ordinary ECDSA owners are not post-quantum either. Replacing a passkey with one is not a fix.
+
+### If you are building now
+
+- [Enable account recovery](/wallet/plugins/recovery-with-guardians/).
+- Build your integration so an account's owner can be replaced. A Safe keeps its address when its owner changes.
+
+### What comes next
+
+We are building tooling to move passkey accounts to post-quantum owners, with the passkey kept for the biometric prompt. It will be available once the post-quantum signature scheme and Safe's signer are final and audited. We will publish migration steps here.
+
+For background, see [Preparing accounts for post-quantum signatures](/blog/post-quantum-accounts).
 
 ## Additional Notes
 
