@@ -28,6 +28,8 @@ To create a private gas policy for sponsoring specific transactions:
 4. Fund your policy by depositing native tokens to cover gas costs
 5. Copy the Policy ID for referencing your policy
 
+> The Policy ID works with the public endpoint. No API key is needed.
+
 #### Environment Configuration
 
 Add the paymaster configuration to your `.env`:
@@ -42,7 +44,7 @@ SPONSORSHIP_POLICY_ID=
 
 ### Getting Paymaster Data
 
-Try public policies first, then fallback to private if no public policy matches
+Try public policies first, then fallback to private if no public policy matches. On Sepolia, the example below is sponsored by a public gas policy, so it runs without a Policy ID.
 
 > You can also [fork the complete code](https://github.com/candidelabs/abstractionkit-examples/blob/main/sponsor-gas/sponsor-gas.ts) and follow along.
 
@@ -260,6 +262,10 @@ PUBLIC_ADDRESS=your_public_address_here
 </Tabs>
 
 </details>
+
+#### No Sponsorship Available
+
+If no public policy matches and no Policy ID is set, the paymaster rejects the request with error code `-32003`. Create a private gas policy and set `SPONSORSHIP_POLICY_ID` to sponsor the transaction.
 
 ## Gas Policies Overview
 
