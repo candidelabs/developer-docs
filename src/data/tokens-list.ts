@@ -22,11 +22,11 @@ export const arbitrumList = [
     website: "https://www.circle.com/",
   },
   {
-    token: "USDT (Bridged)",
-    logo: "/img/tokens/usdt-logo.svg",
+    token: "USDT0",
+    logo: "/img/tokens/usdt0.png",
     address: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
     blockExplorer: "https://arbiscan.io/token/",
-    website: "https://tether.io/",
+    website: "https://usdt0.to/",
   },
   {
     token: "XAU₮0 (Tether Gold Bridged)",
@@ -122,11 +122,11 @@ export const polygonList = [
     website: "https://www.circle.com/",
   },
   {
-    token: "USDT (Bridged)",
-    logo: "/img/tokens/usdt-logo.svg",
+    token: "USDT0",
+    logo: "/img/tokens/usdt0.png",
     address: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
     blockExplorer: "https://polygonscan.com/token/",
-    website: "https://tether.io/",
+    website: "https://usdt0.to/",
   },
   {
     token: "XAU₮0 (Tether Gold Bridged)",
@@ -333,7 +333,7 @@ export const worldchainList = [
 
 export const avalancheList = [
   {
-    token: "USDT (Bridged)",
+    token: "USDT (Native)",
     logo: "/img/tokens/usdt-logo.svg",
     address: "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7",
     blockExplorer: "https://snowscan.xyz/token/",
