@@ -126,8 +126,7 @@ const sidebars = {
         {
           type: "doc",
           id: "wallet/solana-paymaster/rpc-methods",
-          label: "Solana RPC Methods",
-          className: "sidebar-badge-new"
+          label: "Solana RPC Methods"
         },
       ],
     },
@@ -882,8 +881,7 @@ const sidebars = {
         {
           type: "doc",
           id: "wallet/guides/pay-gas-in-usdt-solana",
-          label: "Solana",
-          className: "sidebar-badge-new"
+          label: "Solana"
         },
         {
           type: "doc",
@@ -906,8 +904,7 @@ const sidebars = {
         {
           type: "doc",
           id: "platform/gas-policy-api",
-          label: "Gas Policy API",
-          className: "sidebar-badge-new"
+          label: "Gas Policy API"
         },
       ],
     },
