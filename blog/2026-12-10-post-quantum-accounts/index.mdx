@@ -57,7 +57,7 @@ In both cases the wallet builds a migration flow and gets every user onto a rele
 
 ### Safe accounts
 
-A Safe keeps its address. Each owner is swapped for a signer contract that checks a post-quantum signature. The new signer is added first, and the account requires both the old key and the new one for a transition period. Safe [describes this path](https://x.com/safe/status/2129947381273612686) and says it is working on a production path for existing Safes to migrate. An account is as weak as its weakest path, so the swap has to cover every ECDSA key with authority over the account: the keys of owners, modules and guardians. Users approve a signer update and keep their address and balances.
+A Safe keeps its address. Each owner is swapped for a signer contract that checks a post-quantum signature. The new signer is added first, and the account requires both the old key and the new one for a transition period. Safe [describes this path](https://x.com/safe/status/2129947381273612686) and says it is working on a production path for existing Safes to migrate. An account is as weak as its weakest path, so the swap has to cover every ECDSA key with authority over the account: the keys of owners, modules and guardians. The allowance module does not accept contract signatures from a delegate, so a delegate has to move to a new address, a smart account that sends the transfer itself. The old delegate is then removed and its allowances revoked, so the old key can no longer spend them. Users approve a signer update and keep their address and balances.
 
 <ThemedImage
   alt="A Safe today, with owners on old keys, and after the transition, with each owner replaced by a post-quantum signer. The address is the same."

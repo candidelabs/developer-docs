@@ -8,6 +8,8 @@ keywords: [calibur, eip-7702, smart-account, batching, gas-sponsorship, passkeys
 
 Calibur turns your EOA into a smart account via EIP-7702 delegation. After delegation, the address stays the same but gains batching, gas sponsorship, and key management capabilities including passkey authentication.
 
+The original EOA key keeps full control of the account, and every key type Calibur supports is an elliptic-curve key, so a Calibur account is not post-quantum. See [Preparing accounts for post-quantum signatures](/blog/post-quantum-accounts#eoa-and-eip-7702-wallets).
+
 This guide demonstrates how to upgrade your EOA to a Calibur smart account and batch two NFT mints in a single sponsored transaction.
 
 ## Prerequisites
