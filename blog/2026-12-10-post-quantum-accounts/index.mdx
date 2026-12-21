@@ -22,7 +22,7 @@ If elliptic curves break, whether by a quantum computer or by better mathematics
 
 Nobody knows when this happens, and cryptographers disagree. The Ethereum Foundation [made the transition its top priority](https://blog.ethereum.org/2026/12/08/pqai-2) on 8 December 2026, while saying that the precise forms of the threat have not emerged.
 
-The proposed signature scheme is [leanSPHINCS](https://github.com/ethereum/lean-sphincs), whose security rests on hash functions only. A signature is several kilobytes, against 65 bytes for ECDSA. The parameters are due to be frozen on 11 December 2026. For existing EOAs, [EIP-7851](https://ethereum-magicians.org/t/eip-7851-code-controlled-eoa-delegation/22344) lets an account keep its address while it hands control to wallet code and permanently disables its ECDSA key. It is opt-in: each account has to take this step itself.
+The proposed signature scheme is [leanSPHINCS](https://github.com/ethereum/lean-sphincs), whose security rests on hash functions only. A signature is several kilobytes, against 65 bytes for ECDSA. For existing EOAs, [EIP-7851](https://ethereum-magicians.org/t/eip-7851-code-controlled-eoa-delegation/22344) would let users hand control to wallet code and permanently disable the original key while keeping their address.
 
 Both are proposed for the Hegotá upgrade. The Ethereum Foundation favors mainnet in Q1 2027. Smart accounts on ERC-4337 verify signatures in contract code, so they can adopt a new scheme without waiting for Hegotá.
 
@@ -38,10 +38,10 @@ Both are proposed for the Hegotá upgrade. The Ethereum Foundation favors mainne
 
 ### EOA and EIP-7702 wallets
 
-EOA wallets have two routes for their users:
+EIP-7702 lets an EOA delegate to a contract, but the original key can still send transactions and revoke the delegation. Wallets have two migration options to plan for.
 
-1. Move assets to a post-quantum smart account, which has a new address.
-2. Wait for the Hegotá upgrade and retire the key in place.
+1. **Move to a new address.** Once a suitable post-quantum smart account is available, users can transfer their assets to it.
+2. **Keep the address.** This would require a protocol change that lets users permanently disable the original key. The timing of that change is still uncertain.
 
 <ThemedImage
   alt="The two routes for an EOA: moving assets to a post-quantum smart account with a new key and a new address, or, after Hegotá, keeping the same account and address with the old key switched off."
@@ -51,13 +51,15 @@ EOA wallets have two routes for their users:
   }}
 />
 
-In both cases the wallet builds a migration flow and gets every user onto a release that has it. The message for users is that an account upgrade is coming and their address may change.
-
-[EIP-7702 accounts](/wallet/guides/getting-started-eip-7702/) are in the same position, because the original key keeps full control of the account whatever keys are added on top.
+For either option, your wallet needs to guide users through the change. Tell them whether they'll need to update the address they use to receive funds.
 
 ### Safe accounts
 
-A Safe keeps its address. Each owner is swapped for a signer contract that checks a post-quantum signature. The new signer is added first, and the account requires both the old key and the new one for a transition period. Safe [describes this path](https://x.com/safe/status/2129947381273612686) and says it is working on a production path for existing Safes to migrate. An account is as weak as its weakest path, so the swap has to cover every ECDSA key with authority over the account: the keys of owners, modules and guardians. The allowance module does not accept contract signatures from a delegate, so a delegate has to move to a new address, a smart account that sends the transfer itself. The old delegate is then removed and its allowances revoked, so the old key can no longer spend them. Users approve a signer update and keep their address and balances.
+Users can change who signs for a Safe without moving funds or changing the Safe's address. The current owners approve the change.
+
+If you add a post-quantum signer, check the approval threshold. For example, adding a second owner to a single-owner Safe and leaving the threshold at 1 lets the original key sign alone. Raising the threshold to 2 requires both signatures during the transition. [Safe's example](https://github.com/safe-fndn/safe-smart-account/pull/1179) shows how this works with three owners.
+
+Check the modules your wallet enables, too. Changing owners leaves [recovery guardians](#recovery) and [spending allowances](/wallet/plugins/allowance/) in place.
 
 <ThemedImage
   alt="A Safe today, with owners on old keys, and after the transition, with each owner replaced by a post-quantum signer. The address is the same."
@@ -67,15 +69,23 @@ A Safe keeps its address. Each owner is swapped for a signer contract that check
   }}
 />
 
+#### Spending allowances
+
+If an EOA has a recurring allowance, it can keep spending each time the limit resets. To retire that key, [remove the delegate and revoke its allowances](/wallet/plugins/allowance-reference#createremovedelegatemetatransaction) with `removeAllowances` set to `true`.
+
+If the delegate still needs access, grant the remaining budget to a smart account that requires post-quantum signatures. The smart account must call the module directly. The module accepts ECDSA signatures from delegates but can't verify contract signatures.
+
 ### Passkeys
 
-A passkey is an elliptic-curve key, and its public key is onchain from the day it is added as an owner. It still protects against phishing and leaked seed phrases, and, like an EOA key, it does nothing against a broken curve.
+The [Safe passkey module](/wallet/plugins/passkeys/) verifies P-256 signatures. Safe [stopped maintaining the module](https://github.com/safe-fndn/safe-modules/pull/562) in December 2026. Existing accounts can still sign, but a phone or password manager update won't change the key the Safe recognizes.
 
-Fixing this needs no change to the Safe account or its ERC-4337 module. A Safe owner is any contract that implements ERC-1271, so a post-quantum signer can be added or swapped in with an owner change, and the account keeps its address. What is not settled is where the post-quantum key lives on a phone. As of December 2026, Apple, Google and Microsoft have not announced passkeys with post-quantum signatures. Verifying an ML-DSA passkey in contract code takes more gas than the ERC-4337 mempool allows for validation, and the hash-based signer contracts that exist for Safe are unaudited. So we do not recommend a specific signer yet.
+If your wallet uses passkeys, make sure users can [replace an owner](/wallet/guides/multisig/#managing-multisig-owners) while they can still sign. Set up recovery in case they lose access. We're investigating whether users can keep the same passkey prompt when they switch to a post-quantum signer.
 
 ### Recovery
 
-The [Social Recovery Module](/wallet/plugins/recovery-with-guardians/) contract needs no change, because it already accepts a guardian that is a contract with any signature scheme. The exposure is the guardians, which are elliptic-curve keys today. Each one has to be updated, so users need to hear that their recovery contacts must update their own wallets too.
+Changing a Safe's owners leaves its recovery rules intact. For example, if two of three guardians can approve a recovery and both use ECDSA, they can still replace the new owners after the waiting period.
+
+The [Social Recovery Module](/wallet/plugins/recovery-with-guardians/) already accepts contract guardians through ERC-1271. Check how each guardian signs. A smart account guardian may be able to change its signer and keep its address. If a recovery contact moves to a new address, the Safe's owners need to update the guardian list.
 
 <ThemedImage
   alt="A Safe today, with guardians on old keys, and after the update, with each guardian updated. The address is the same."
@@ -85,7 +95,7 @@ The [Social Recovery Module](/wallet/plugins/recovery-with-guardians/) contract 
   }}
 />
 
-The Candide [guardian](/wallet/plugins/add-candide-guardian/) is a smart account with an elliptic-curve signer. We will update its signer and its address will not change, so wallets that already added it do not need to change anything.
+We plan to update the signer for the [Candide guardian](/wallet/plugins/add-candide-guardian/) and keep its address so wallets can leave it on the guardian list.
 
 ### Hosted signers and key splitting
 
@@ -99,12 +109,10 @@ Bunker mode is an option today: keep funds in an account whose public key has ne
 
 ## What Candide is working on
 
-Today we are researching, exploring and building post-quantum smart accounts: Safe accounts whose owners are post-quantum signers, usable over ERC-4337 without waiting for Hegotá. We are measuring what the larger signatures cost in gas and whether they fit ERC-4337 limits, and we will publish the numbers. We are also exploring a bunker mode for Safe accounts, where the owner rotates after every signature.
+We're testing how Safe accounts can use post-quantum signatures with ERC-4337. We've measured how much gas it takes to verify a signature and tested experimental signers with our Voltaire bundler.
 
-In the short term we will release tooling that moves users from existing accounts to post-quantum smart accounts, including an emergency path so wallets can move users quickly if a break looks close. We will also work out the path for passkey accounts, update the signer of the Candide guardian, and prepare our paymaster for the new signatures.
+Our next goal is to let wallets use AbstractionKit to add a post-quantum signer and update the Safe's threshold in one transaction. We're also working on recovery for these accounts and on sponsoring the migration so users don't need ETH for gas.
 
-In the long term we will support what arrives with Hegotá: frame transactions for smart accounts, and retirement of the ECDSA key for EOA and EIP-7702 accounts.
-
-We will release early so wallets can integrate and test, and we will recommend something for production only once it is audited.
+We'll keep this work on testnets until the signature scheme is final and the contracts have been audited.
 
 If you are planning this work for your wallet, [get in touch](https://www.candide.dev/contact).

@@ -12,8 +12,6 @@ import TabItem from "@theme/TabItem";
 
 The Safe Allowance Module lets account owners delegate specific token spending rights to other accounts or contracts. Unlike standard ERC-20 approvals, this module enforces on-chain limits per delegate: one-time budgets, recurring allowances that auto-reset, and expiration controls.
 
-A delegate's key is not post-quantum. The module accepts either an ECDSA signature from a delegate or a call from the delegate's registered address without a signature. See [Preparing accounts for post-quantum signatures](/blog/post-quantum-accounts#safe-accounts).
-
 ## What You'll Build
 
 By the end of this guide, you'll have:
@@ -32,7 +30,9 @@ Before starting, make sure you have:
 - **Familiarity with Safe Smart Accounts** and UserOperations. See the [Getting Started guide](/wallet/guides/getting-started) if you're new
 
 :::warning Delegate Trust
-Delegates have full control over the allowance you grant them, up to the configured amount and frequency. Only delegate to addresses you trust. In production, consider using smart contracts as delegates to enforce additional conditions on transfers.
+A delegate can spend up to its limit without further approval from the Safe's owners. Replacing the owners leaves that allowance in place. Only delegate to addresses you trust.
+
+For a [post-quantum migration](/blog/post-quantum-accounts#spending-allowances), review each delegate separately. The module accepts an ECDSA signature or a direct call from the registered delegate. A smart account delegate must call the module itself because the module can't verify contract signatures.
 :::
 
 ## How It Works
