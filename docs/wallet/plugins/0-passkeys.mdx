@@ -1,6 +1,6 @@
 ---
-title: Passkeys Guide and Reference for Authenticating Safe Smart Accounts using abstractionkit
-description: Utilize Passkeys for securing and backing up user Safe smart accounts through biometric authentication.
+title: Sign Safe transactions with a passkey
+description: Create a WebAuthn passkey, register it as a Safe owner and sign a UserOperation with AbstractionKit.
 keywords: [passkeys, webauthn, safe, plugin]
 image: /img/posters/passkeys_poster.png
 ---
@@ -8,17 +8,17 @@ import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 import Callout from "/src/components/Callout";
 
-# How to Add Support for Passkeys Authentication
+# Sign Safe transactions with a passkey
 
-Passkeys secure on-chain smart accounts using **fingerprint**, **face recognition**, or device **PIN** codes. Users no longer need to manage complex private keys. Instead, they access their digital wallets using passkey-enabled devices synced via Apple's **iCloud Keychain** or cross-platform password managers like **Proton Pass** and **Bitwarden**.
+Users can approve a transaction with Face ID, a fingerprint or their device PIN. The Safe verifies the signature onchain.
 
-Passkeys replace traditional seed phrase backups in Ethereum wallets. Unlike the secp256k1 curve used for Externally Owned Accounts (EOAs), Passkeys use the **secp256r1** curve. These keys leverage device secure enclave cryptography, built on the WebAuthn standard using public-key cryptography developed by the FIDO Alliance (Apple, Google, Microsoft, and others).
+:::warning Safe has stopped maintaining its passkey module
+Safe [removed the module](https://github.com/safe-fndn/safe-modules/pull/562) in December 2026. Existing accounts can still sign with their passkeys. The module verifies P-256 signatures, which aren't post-quantum.
 
-Safe Passkeys contracts are developed by the Safe Protocol Team. The contracts and audits are available in the [Safe-Modules repository](https://github.com/safe-fndn/safe-modules/tree/21b362b54c1f1aff64fa5aec573dea1bbeaabb0a/modules/passkey). Deployment addresses can be found on our [contract deployment](/wallet/technical-reference/deployments/#safe-passkeys) page.
-
-:::warning Post-quantum notice
-A passkey used as a Safe owner signs with P-256 (secp256r1), which is not post-quantum. Existing passkey accounts keep working, and no break of P-256 has been published. If you are building now, enable recovery and make sure an account's owner can be replaced: see [Passkeys and post-quantum security](#passkeys-and-post-quantum-security).
+If your wallet uses passkeys, [plan for an owner change](#passkeys-and-post-quantum-security). Users can keep their Safe address and balances.
 :::
+
+See the [contract source and audits](https://github.com/safe-fndn/safe-modules/tree/21b362b54c1f1aff64fa5aec573dea1bbeaabb0a/modules/passkey) and [deployment addresses](/wallet/technical-reference/deployments/#safe-passkeys).
 
 #### What You'll Build
 
@@ -35,9 +35,8 @@ Before starting, make sure you have:
 - **Basic TypeScript knowledge**
 - **Familiarity with Safe Smart Accounts** and UserOperations. See the [Getting Started guide](/wallet/guides/getting-started) if you're new
 
-:::warning Security: Do Not Ship a 1/1 Passkey-Only Safe to Production
-This guide demonstrates a 1/1 Safe with a single passkey signer. For production use, consider adding a second access method since passkeys can be tied to specific domains or
-device ecosystems. A [1/2 multisig setup](#multisig) or the [recovery module](/wallet/plugins/recovery-with-guardians/) gives users a backup path if they switch devices or lose access to their passkey
+:::warning Set up recovery before going live
+This example uses one passkey as the Safe's only owner. If the user loses access to that passkey, they can't sign an owner change. [Enable recovery](/wallet/plugins/recovery-with-guardians/) so guardians can approve a replacement.
 :::
 
 ## Demo
@@ -541,27 +540,16 @@ For a complete example to sign and verify message, run the repo [safe-passkeys-s
 
 ## Passkeys and post-quantum security
 
-A passkey used as a Safe owner signs with P-256 (secp256r1), an elliptic curve, the only passkey algorithm the Safe passkey module verifies. In December 2026 the US government and two AI labs said weaknesses had been found in some widely used cryptography, without naming an algorithm, and described them as not an immediate threat. As a precaution, Ethereum and Safe are moving accounts to post-quantum signatures, and Safe has stopped maintaining its passkey module.
+The passkey in this guide signs with P-256 (secp256r1). Even if a password manager adds support for post-quantum signatures, an existing passkey keeps its original key. Switching to an ordinary Ethereum wallet key (secp256k1) would still leave the account dependent on elliptic-curve signatures.
 
-The limit is the signature algorithm, not passkeys. The passkey standard is not tied to P-256: a post-quantum algorithm, ML-DSA, has been standardized for it, and the [first password managers](https://1password.com/blog/post-quantum-passkeys) have started to support it. We expect Apple, Google and Microsoft to follow, though none has announced a date. An existing passkey keeps its P-256 key, so accounts that use one still need an owner change.
+On a testnet, use a second key to try both ways of replacing the owner.
 
-### What this means today
+- **The user can still sign.** Let them approve an [owner change](/wallet/abstractionkit/safe-account-management#createswapownermetatransactions) with their current passkey. Check that the same Safe accepts the new owner's signature and rejects the old one.
+- **The user has lost the passkey.** With [recovery](/wallet/plugins/recovery-with-guardians/) already enabled, guardians can approve a replacement. Check that the new owner can sign after the waiting period and finalization.
 
-- Passkey accounts keep working. The deployed contracts are unchanged, and Ethereum will continue to verify P-256.
-- No break of P-256 has been published.
-- Passkey owners that sign with P-256 are not post-quantum. Plan for an owner change.
-- Ordinary ECDSA owners are not post-quantum either. Replacing a passkey with one is not a fix.
+We're working on migration tools for existing Safes and looking into whether users can keep the same passkey prompt. We don't yet recommend a post-quantum signer for production.
 
-### If you are building now
-
-- [Enable account recovery](/wallet/plugins/recovery-with-guardians/).
-- Build your integration so an account's owner can be replaced. A Safe keeps its address when its owner changes.
-
-### What comes next
-
-Our goal is tooling that moves passkey accounts to post-quantum owners. Whether the passkey can stay for the biometric prompt is not settled. The tooling depends on the post-quantum signature scheme and Safe's signer, and neither is final or audited yet. We will publish migration steps here once the design is settled.
-
-For background, see [Preparing accounts for post-quantum signatures](/blog/post-quantum-accounts).
+See [how the migration works for Safe accounts](/blog/post-quantum-accounts#safe-accounts).
 
 ## Additional Notes
 
@@ -618,5 +606,5 @@ Now that you've integrated passkeys authentication, explore these features to ha
 
 1. **[Recovery Module](/wallet/plugins/recovery-with-guardians/)**: Protect passkey-only accounts with social recovery guardians
 2. **[Gas Sponsorship](/wallet/guides/getting-started)**: Sponsor gas fees for your users with a Paymaster
-3. **[Multisig Setup](#multisig)**: Add a second signer for production-grade security (recommended for any 1/1 passkey account)
+3. **[Multisig Setup](#multisig)** - Add another owner and choose how many signatures each transaction requires.
 4. **[Pay Gas in ERC-20](/wallet/guides/pay-gas-in-erc20)**: Let users pay transaction fees with stablecoins or other tokens

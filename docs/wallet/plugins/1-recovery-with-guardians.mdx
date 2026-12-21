@@ -61,7 +61,13 @@ Guardians are encouraged to use fresh Ethereum addresses. This keeps their ident
 
 ## Recommended Setup for Consumer Wallets
 
-For a consumer wallet with a single owner the user holds, such as a passkey, we recommend three guardians with a threshold of 2: the Candide email guardian, a guardian your wallet runs, and one recovery contact the user chooses. [Signers and Custody](/wallet/guides/authentication/#recommended-setup) shows the whole setup.
+For a consumer wallet with one owner, we recommend a 2-of-3 recovery setup. Any two of the following can approve a recovery together.
+
+- The Candide email guardian
+- A guardian your wallet runs
+- A recovery contact the user chooses
+
+See [Signers and Custody](/wallet/guides/authentication/#recommended-setup) for each guardian's role.
 
 Add the two service guardians when the account is created. The Candide guardian needs one step from the user: the owner signs the registration and the user confirms a code sent to their email (see [Enable Email / SMS Recovery](/wallet/plugins/add-candide-guardian/)). Once both guardians are installed, the account has recovery from its first transaction, and the user hasn't had to recruit anyone. At this stage a recovery needs both services. Ask the user for a recovery contact later, for example at their first deposit. Once the contact is added, any two of the three can recover the account, so recovery still works when one service is unavailable.
 
