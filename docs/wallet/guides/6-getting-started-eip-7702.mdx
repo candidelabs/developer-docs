@@ -13,11 +13,9 @@ EIP-7702 enables Ethereum Externally Owned Accounts (EOAs) to authorize smart co
 - **Granular Permissions**: Grant specific, limited access to third parties for use cases like recurring payments
 - **Forward Compatibility**: Maintains compatibility with ERC-4337 and future native account abstraction
 
-The original EOA key keeps full control of the account, so an EIP-7702 account is not post-quantum. See [Preparing accounts for post-quantum signatures](/blog/post-quantum-accounts#eoa-and-eip-7702-wallets).
+This guide shows how to batch transactions and sponsor gas with EIP-7702. For more on delegation, see the [EIP-7702 overview](/account-abstraction/7702/overview).
 
-Learn more in the dedicated [7702 Overview](/account-abstraction/7702/overview).
-
-This guide demonstrates how to upgrade your EOA to a Smart Account for batching and gas sponsorship capabilities.
+The original EOA key can still send transactions and revoke the delegation. Even if the delegated contract supports post-quantum signatures, the EOA key can bypass it. See [migration options for EOAs](/blog/post-quantum-accounts#eoa-and-eip-7702-wallets).
 
 ## Prerequisites
 

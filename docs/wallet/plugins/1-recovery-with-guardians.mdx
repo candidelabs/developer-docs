@@ -10,8 +10,6 @@ Social Recovery allows users to regain control of their accounts by replacing th
 
 The Candide Social Recovery Module accepts any Ethereum address as a guardian: family and friends' wallets, hardware wallets, institutions, or email/SMS cloud wallets.
 
-A guardian on an ordinary key is not post-quantum, so guardians have to be updated along with owners. See [Preparing accounts for post-quantum signatures](/blog/post-quantum-accounts#recovery).
-
 Social Recovery Module v0.2.0 fixes the findings of Certora's audit and is recommended for new integrations (`SocialRecoveryModuleV2` in abstractionkit). Accounts that enabled v0.1.0 keep using `SocialRecoveryModuleV1`. See [Choose a Module Version](/wallet/plugins/recovery-module-reference/#choose-a-module-version).
 
 ## How Recovery Works
@@ -23,6 +21,8 @@ Recovery replaces a lost or compromised owner key with a new one, authorized by 
 The account owner chooses their guardians and sets a threshold: the minimum number of guardians required to approve a recovery. A typical setup is 3 guardians with a threshold of 2, ensuring no single guardian can take over the account.
 
 Guardians can be any Ethereum address. They do not need to hold any funds, and they have no control over the account during normal operations.
+
+When [planning a post-quantum migration](/blog/post-quantum-accounts#recovery), check which guardians can approve a recovery together. In a 2-of-3 setup, two guardians using ECDSA can still replace the Safe's owners even after those owners switch to post-quantum signatures.
 
 ### Choosing Guardians
 
