@@ -50,14 +50,30 @@ v1.1.0 is not deployed on Celo, Tempo or Polygon Amoy. On Tempo and Polygon Amoy
 v1.0.0 is not deployed on Celo.
 
 ## Candide Paymasters
+
+### Candide Paymaster v4
+
+Use the address for your EntryPoint version across all 12 supported mainnets and 5 testnets. Tempo and Tempo Testnet support the Bundler only.
+
+| EntryPoint | Paymaster address |
+| --- | --- |
+| v0.9 | `0xCaD1DE79f813CC0D724821cA165d042a669e6F49` |
+| v0.8 | `0xCaD1de98554447cC08779830D9513B9d96A9aF48` |
+| v0.7 | `0xcad1De654b0e902FC0213775ddfbee4596A7df47` |
+| v0.6 | `0xCAD1deF0AA5cb55B1B9496012772f51a3153df46` |
+
+A Safe multisig owns the Candide Paymaster v4 contracts. The contracts are upgradeable, so Candide can apply security fixes and protocol improvements without changing the addresses above. To limit users’ exposure to future upgrades, the paymaster enforces an onchain cap on the ERC-20 allowance remaining after it collects the fee. It rejects unlimited approvals.
+
+### Previous deployments
+
+The v3 endpoints are deprecated. [Migrate to v4](/blog/paymaster-v4/#how-to-migrate) by **January 31, 2027**. If your app hardcodes a paymaster address, replace it with the v4 address above.
+
 | Contract              | Address                                    |
 | ----------------------| -------------------------------------------|
 | CandidePaymaster for EP v0.9 | 0xca944fb73fA5191969014DeD9bb075381d59C7DE |
 | CandidePaymaster for EP v0.8 | 0xa8151918EaC3818DEb713D3dBbB7930329fe86ed |
 | CandidePaymaster V3 for EP v0.7 | 0x8b1f6cb5d062aa2Ce8d581942bbb960420d875BA |
 | CandidePaymaster V3 for EP v0.6 | 0x36F4Aa64673568782461bF03C75462f8ef0A1b76 |
-
-Not deployed on Tempo.
 
 ## Safe Core Contracts
 

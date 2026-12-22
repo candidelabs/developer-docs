@@ -2,7 +2,14 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 import { themes } from "prism-react-renderer";
 
-const lightTheme = themes.github;
+const lightTheme = {
+  ...themes.github,
+  styles: [
+    ...themes.github.styles,
+    { languages: ['diff'], types: ['deleted'], style: { color: '#b4232a' } },
+    { languages: ['diff'], types: ['inserted'], style: { color: '#137333' } },
+  ],
+};
 const darkTheme = themes.dracula;
 
 /** @type {import('@docusaurus/types').Config} */
@@ -351,7 +358,7 @@ const config = {
       prism: {
         theme: lightTheme,
         darkTheme: darkTheme,
-        additionalLanguages: ['solidity'],
+        additionalLanguages: ['solidity', 'diff'],
       },
     }),
 };
