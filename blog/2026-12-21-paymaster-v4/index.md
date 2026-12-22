@@ -1,7 +1,7 @@
 ---
 slug: paymaster-v4
 title: "Candide Paymaster v4"
-description: Candide Paymaster v4 makes gas sponsorship and ERC-20 fee payments safer and more efficient. Switch your Paymaster and Bundler endpoints to v4 by January 20, 2027.
+description: Candide Paymaster v4 makes gas sponsorship and ERC-20 fee payments safer and more efficient. Switch your Paymaster and Bundler endpoints to v4 by January 31, 2027.
 image: "/img/posters/paymaster-v4.jpg"
 authors: [marc]
 tags: [paymaster, bundler, erc-20]
@@ -13,7 +13,7 @@ tags: [paymaster, bundler, erc-20]
 
 Candide Paymaster v4 is live. It gives apps a safer, more efficient way to sponsor gas or let users pay transaction fees with ERC-20 tokens.
 
-**v3 is deprecated.** Please switch your Paymaster and Bundler endpoints to `/v4/` by **January 20, 2027**.
+**v3 is deprecated.** Please switch your Paymaster and Bundler endpoints to `/v4/` by **January 31, 2027**.
 
 <!-- truncate -->
 
