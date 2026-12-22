@@ -75,9 +75,9 @@ Create a `.env` file in your project root:
 
 ```bash title=".env"
 CHAIN_ID=11155111
-BUNDLER_URL=https://api.candide.dev/public/v3/11155111
+BUNDLER_URL=https://api.candide.dev/public/v4/11155111
 JSON_RPC_NODE_PROVIDER=https://ethereum-sepolia-rpc.publicnode.com
-PAYMASTER_URL=https://api.candide.dev/public/v3/11155111
+PAYMASTER_URL=https://api.candide.dev/public/v4/11155111
 SPONSORSHIP_POLICY_ID= # optional
 
 PRIVATE_KEY=YOUR_PRIVATE_KEY_HERE
@@ -318,11 +318,11 @@ npx tsx index.ts
 UserOperation submitted! Waiting for confirmation...
 UserOperation receipt received.
 {
-  userOpHash: '0xc8b5f86177328c15297adf064ccf29486bda9b67790f3342ffbfa38c834187fb',
+  userOpHash: '0x...',
   entryPoint: '0x433709009B8330FDa32311DF1C2AFA402eD8D009',
   sender: '0x107373b27221401322a2315078de983cf659e94a',
   nonce: 0n,
-  paymaster: '0xca944fb73fa5191969014ded9bb075381d59c7de',
+  paymaster: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
   actualGasCost: 166233222n,
   actualGasUsed: 2104218n,
   success: true,
@@ -331,17 +331,17 @@ UserOperation receipt received.
       address: '0x433709009b8330fda32311df1c2afa402ed8d009',
       topics: [Array],
       data: '0x00000000000000000000...',
-      blockHash: '0x52067b5f830f93bfab3ff6298516ffa8a3fa7ef82a445a0c6887c9e1c98f6cd0',
+      blockHash: '0x...',
       blockNumber: '0xb8d3cb',
       blockTimestamp: '0x6af494a8',
-      transactionHash: '0x8c1624744901f8f56ba5367e31a100d5b1ff7f26182acc2239ffa364ed2b54c9',
+      transactionHash: '0x...',
       transactionIndex: '0x5f',
       logIndex: '0x70',
       removed: false
     }
   ],
   receipt: {
-    blockHash: '0x52067b5f830f93bfab3ff6298516ffa8a3fa7ef82a445a0c6887c9e1c98f6cd0',
+    blockHash: '0x...',
     blockNumber: 12112843n,
     from: '0x3cfdc212769c890907bce93d3d8c2c53de6a7a89',
     cumulativeGasUsed: 50018337n,
@@ -355,12 +355,12 @@ UserOperation receipt received.
       [Object], [Object]
     ],
     logsBloom: '0x00000400000010000000...',
-    transactionHash: '0x8c1624744901f8f56ba5367e31a100d5b1ff7f26182acc2239ffa364ed2b54c9',
+    transactionHash: '0x...',
     transactionIndex: 95n,
     effectiveGasPrice: 75n
   }
 }
-Two NFTs were minted. The transaction hash is : 0x8c1624744901f8f56ba5367e31a100d5b1ff7f26182acc2239ffa364ed2b54c9
+Two NFTs were minted. The transaction hash is : 0x...
 ```
 
 </details>

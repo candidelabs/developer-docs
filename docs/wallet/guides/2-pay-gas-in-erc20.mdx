@@ -10,7 +10,7 @@ import TabItem from "@theme/TabItem";
 
 # Pay Gas with ERC-20 Tokens
 
-Enable users to pay gas fees with ERC-20 tokens instead of native tokens using Candide's Token Paymaster.
+Use [Candide Paymaster v4](/wallet/paymaster/rpc-methods/#evm-endpoints) to let users pay gas fees with ERC-20 tokens. AbstractionKit fetches the paymaster address and adds the token approval for each operation. The paymaster rejects unlimited approvals.
 
 > For the basics, see the [Getting Started Guide](/wallet/guides/getting-started/).
 
@@ -21,7 +21,7 @@ Enable users to pay gas fees with ERC-20 tokens instead of native tokens using C
 Token paymasters enable users to pay gas fees with ERC-20 tokens instead of ETH, eliminating the need to hold native tokens for transactions.
 
 - **Better UX**: Users transact with only the tokens they need
-- **Cost Calculation**: Calculate exact token amounts for gas costs
+- **Cost Calculation**: Estimate gas costs in the selected token
 - **Supported Tokens**: USDC, USDT, and other [popular ERC-20 tokens](/wallet/paymaster/tokens-supported/)
 
 ## Quickstart
@@ -57,7 +57,7 @@ Get ERC-20 faucet tokens (CTT or USDT) from our [dashboard faucet](https://dashb
 
 ```bash
 # Paymaster service endpoint
-PAYMASTER_URL=https://api.candide.dev/public/v3/11155111
+PAYMASTER_URL=https://api.candide.dev/public/v4/11155111
 
 # Token address for gas payment (CTT on Sepolia for testing)
 TOKEN_ADDRESS=0xFa5854FBf9964330d761961F46565AB7326e5a3b
@@ -75,7 +75,7 @@ const { userOperation: tokenOp, tokenQuote } = await paymaster.createPaymasterUs
     { token: tokenAddress },
 );
 userOperation = tokenOp;
-console.log(`Max token cost: ${tokenQuote?.tokenCost} (smallest units)`);
+console.log(`Estimated token cost: ${tokenQuote?.tokenCost} (smallest units)`);
 ```
 
 ## Complete Runnable Example
@@ -156,9 +156,8 @@ async function main(): Promise<void> {
         { token: tokenAddress },
     );
     userOperation = tokenOp;
-    console.log(`Max token cost: ${tokenQuote?.tokenCost} (smallest units)`);
+    console.log(`Estimated token cost: ${tokenQuote?.tokenCost} (smallest units)`);
 
-    console.log(`Gas cost: ${tokenQuote?.tokenCost} in token smallest units`);
     console.log(`Make sure account has enough tokens`);
 
     // Sign the UserOperation
@@ -201,11 +200,11 @@ main().catch(console.error)
 
 ```bash
 CHAIN_ID=11155111
-BUNDLER_URL=https://api.candide.dev/public/v3/11155111
+BUNDLER_URL=https://api.candide.dev/public/v4/11155111
 JSON_RPC_NODE_PROVIDER=https://ethereum-sepolia-rpc.publicnode.com
 
 # Paymaster configuration
-PAYMASTER_URL=https://api.candide.dev/public/v3/11155111
+PAYMASTER_URL=https://api.candide.dev/public/v4/11155111
 TOKEN_ADDRESS=0xFa5854FBf9964330d761961F46565AB7326e5a3b
 
 # Your EOA credentials

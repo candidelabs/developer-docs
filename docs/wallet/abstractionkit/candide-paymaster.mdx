@@ -49,6 +49,8 @@ import {
 
 `CandidePaymaster` is the client for Candide-hosted paymasters. For one-shot sponsorship and ERC-20 gas, start with the standard [`Erc7677Paymaster`](/wallet/abstractionkit/paymaster) instead. Use `CandidePaymaster` when you need the EntryPoint v0.9 two-phase `commit -> sign -> finalize` flow, which lets the user sign while the paymaster prepares its signature, or Candide's token and metadata APIs below.
 
+Use the [unified v4 endpoint](/wallet/paymaster/rpc-methods/#evm-endpoints) for both the Paymaster and Bundler. To look up the [v4 paymaster address](/wallet/technical-reference/deployments/#candide-paymaster-v4) for your EntryPoint, call [`getPaymasterMetaData`](#getpaymastermetadata) and read `address`.
+
 ## Methods at a Glance
 
 | Method | Signature | Returns |
@@ -80,7 +82,7 @@ Initialize a Paymaster with your RPC URL. Get an API key from the [dashboard](ht
 ```ts title="paymaster.ts"
 import { CandidePaymaster } from "abstractionkit";
 
-const paymasterRPC = "https://api.candide.dev/public/v3/11155111";
+const paymasterRPC = "https://api.candide.dev/public/v4/11155111";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
 ```
 
@@ -108,7 +110,7 @@ Returns the paymaster data if the the userOperation has a Gas Policy. Otherwise 
 ```ts title="example.ts"
 import { CandidePaymaster } from "abstractionkit";
 
-const paymasterRPC = "https://api.candide.dev/public/v3/11155111";
+const paymasterRPC = "https://api.candide.dev/public/v4/11155111";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
 const sponsorshipPolicyId = '1234';
 
@@ -150,7 +152,7 @@ Returns a promise with the supported erc20 tokens and their exchange rate, along
 ```ts title="example.ts"
 import { CandidePaymaster, SafeMultiChainSigAccountV1 as SafeAccount } from "abstractionkit";
 
-const paymasterRPC="https://api.candide.dev/public/v3/11155111";
+const paymasterRPC="https://api.candide.dev/public/v4/11155111";
 const paymaster = new CandidePaymaster(paymasterRPC);
 
 const supportedERC20Tokens = await paymaster.fetchSupportedERC20TokensAndPaymasterMetadata(SafeAccount.DEFAULT_ENTRYPOINT_ADDRESS);
@@ -194,13 +196,13 @@ const supportedERC20Tokens = await paymaster.fetchSupportedERC20TokensAndPaymast
     name: 'CANDIDE Paymaster',
     description: 'CANDIDE Paymaster a fast, secure and feature-rich 4337 Paymaster',
     icons: [],
-    address: '0xca944fb73fa5191969014ded9bb075381d59c7de',
+    address: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
     sponsoredEventTopic: '0xa050a122b4c0e369e3385eb6b7cccd8019638b2764de67bec0af99130ddf8471',
     dummyPaymasterAndData: {
-      paymaster: '0xca944fb73fa5191969014ded9bb075381d59c7de',
-      paymasterVerificationGasLimit: 70000n,
-      paymasterPostOpGasLimit: 75000n,
-      paymasterData: '0x0001000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101011c'
+      paymaster: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
+      paymasterVerificationGasLimit: 95000n,
+      paymasterPostOpGasLimit: 63000n,
+      paymasterData: '0x0000000100000000ffff...1c'
     }
   }
 }
@@ -211,6 +213,8 @@ const supportedERC20Tokens = await paymaster.fetchSupportedERC20TokensAndPaymast
 ### createTokenPaymasterUserOperation
 
 Estimates gas limits and returns the user operation with the paymaster data for ERC-20 Token sponsorship.
+
+Paymaster v4 rejects unlimited approvals and caps the remaining ERC-20 allowance after collecting the fee. Use the SDK's default approval unless you need a specific spending limit.
 
 Some tokens like USDT do not allow changing a non-zero allowance directly. For known tokens (e.g. USDT on Ethereum mainnet), the SDK automatically prepends an `approve(0)` call before the actual approval. You can also manually trigger this behavior for other tokens by setting `resetApproval: true` in the overrides.
 
@@ -228,9 +232,9 @@ The returned `tokenQuote` reports the paymaster the prepended `approve` was gran
 ```ts
 import { SafeMultiChainSigAccountV1 as SafeAccount, CandidePaymaster } from "abstractionkit";
 
-const paymasterRPC="https://api.candide.dev/public/v3/11155111";
+const paymasterRPC="https://api.candide.dev/public/v4/11155111";
 const erc20TokenAddress = "0xFa5854FBf9964330d761961F46565AB7326e5a3b"; // CTT test token
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 
 const ownerPublicAddress = "0x2Ef844456580b6e1E22e1D584EBbC2467D9298B2"
 const smartAccount = SafeAccount.initializeNewAccount([ownerPublicAddress])
@@ -283,10 +287,10 @@ userOperation = sponsoredUserOperation;
     factory: null,
     factoryData: null,
     //highlight-start
-    paymaster: '0xca944fb73fa5191969014ded9bb075381d59c7de',
+    paymaster: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
     paymasterVerificationGasLimit: 70000n,
     paymasterPostOpGasLimit: 75000n,
-    paymasterData: '0x0000000000006af4e929...',
+    paymasterData: '0x...',
     //highlight-end
     eip7702Auth: null
   },
@@ -294,7 +298,7 @@ userOperation = sponsoredUserOperation;
     token: '0xFa5854FBf9964330d761961F46565AB7326e5a3b',
     exchangeRate: 1000000000000000000n,
     tokenCost: 51100432n,
-    paymaster: '0xca944fb73fa5191969014ded9bb075381d59c7de',
+    paymaster: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
     approveAmount: 102200864n
   }
 }
@@ -306,7 +310,7 @@ userOperation = sponsoredUserOperation;
 
 ### calculateUserOperationErc20TokenMaxGasCost
 
-Converts a UserOperation's maximum gas cost to the ERC-20 token at the paymaster's current exchange rate. It uses the same calculation as `tokenQuote.tokenCost`, so it leaves out Candide's post-operation overhead and markup. For the most a finished UserOperation can charge the user, use [`decodeTokenQuote`](/wallet/abstractionkit/paymaster#decodetokenquote).
+Converts a UserOperation's maximum gas cost to the ERC-20 token at the paymaster's current exchange rate. It uses the same calculation as `tokenQuote.tokenCost`, so it leaves out Candide's post-operation overhead and markup. For deployments supported by your SDK, [`decodeTokenQuote`](/wallet/abstractionkit/paymaster/#decodetokenquote) returns the maximum charge.
 
 #### Usage
 
@@ -320,7 +324,7 @@ const erc20TokenAddress = "0xFa5854FBf9964330d761961F46565AB7326e5a3b"; // CTT t
 // Use createUserOperation() to help you construct a userOp
 const userOperation = await smartAccount.createUserOperation(/* ... */);
 
-const paymasterRPC="https://api.candide.dev/public/v3/11155111";
+const paymasterRPC="https://api.candide.dev/public/v4/11155111";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
 
 // highlight-start
@@ -354,7 +358,7 @@ const cost = await paymaster.calculateUserOperationErc20TokenMaxGasCost(
 
 ### decodeTokenQuote
 
-`CandidePaymaster.decodeTokenQuote` is the same static method as `Erc7677Paymaster.decodeTokenQuote`. See [decodeTokenQuote](/wallet/abstractionkit/paymaster#decodetokenquote) on the Paymaster page.
+`CandidePaymaster.decodeTokenQuote` is the same static method as `Erc7677Paymaster.decodeTokenQuote`. AbstractionKit v2.1.0 does not recognize Candide Paymaster v4 addresses by default. See [decoder compatibility](/wallet/abstractionkit/paymaster/#decodetokenquote).
 
 ## Advanced Methods
 
@@ -370,7 +374,7 @@ Returns the metadata associated with the Paymaster, along with dummyPaymasterAnd
 ```ts title="example.ts"
 import { CandidePaymaster, SafeMultiChainSigAccountV1 as SafeAccount } from "abstractionkit";
 
-const paymasterRPC="https://api.candide.dev/public/v3/11155111";
+const paymasterRPC="https://api.candide.dev/public/v4/11155111";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
 
 const paymasterResult = await paymaster.getPaymasterMetaData(SafeAccount.DEFAULT_ENTRYPOINT_ADDRESS);
@@ -400,13 +404,13 @@ const paymasterResult = await paymaster.getPaymasterMetaData(SafeAccount.DEFAULT
   name: 'CANDIDE Paymaster',
   description: 'CANDIDE Paymaster a fast, secure and feature-rich 4337 Paymaster',
   icons: [],
-  address: '0xca944fb73fa5191969014ded9bb075381d59c7de',
+  address: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
   sponsoredEventTopic: '0xa050a122b4c0e369e3385eb6b7cccd8019638b2764de67bec0af99130ddf8471',
   dummyPaymasterAndData: {
-    paymaster: '0xca944fb73fa5191969014ded9bb075381d59c7de',
-    paymasterVerificationGasLimit: 70000n,
-    paymasterPostOpGasLimit: 75000n,
-    paymasterData: '0x0001000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101011c'
+    paymaster: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
+    paymasterVerificationGasLimit: 95000n,
+    paymasterPostOpGasLimit: 63000n,
+    paymasterData: '0x0000000100000000ffff...1c'
   }
 }
 ```
@@ -429,7 +433,7 @@ Returns the supported Entrypoints by the paymaster
 ```ts title="example.ts"
 import { CandidePaymaster } from "abstractionkit";
 
-const paymasterRPC="https://api.candide.dev/public/v3/11155111";
+const paymasterRPC="https://api.candide.dev/public/v4/11155111";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
 
 const paymasterResult = await paymaster.getSupportedEntrypoints();
@@ -469,7 +473,7 @@ Checks if a particular ERC-20 token is accepted as gas payment by the paymaster.
 ```ts title="example.ts"
 import { CandidePaymaster } from "abstractionkit";
 
-const paymasterRPC="https://api.candide.dev/public/v3/11155111";
+const paymasterRPC="https://api.candide.dev/public/v4/11155111";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
 
 const erc20TokenAddress = "0xFa5854FBf9964330d761961F46565AB7326e5a3b"; // CTT on sepolia testnet
@@ -511,7 +515,7 @@ Returns the token data given an erc20 address
 ```ts title="example.ts"
 import { CandidePaymaster } from "abstractionkit";
 
-const paymasterRPC = "https://api.candide.dev/public/v3/11155111";
+const paymasterRPC = "https://api.candide.dev/public/v4/11155111";
 
 const erc20TokenAddress = "0xFa5854FBf9964330d761961F46565AB7326e5a3b";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
@@ -558,7 +562,7 @@ Fetches the current exchange rate for an ERC-20 token from the paymaster. The ex
 ```ts title="example.ts"
 import { CandidePaymaster } from "abstractionkit";
 
-const paymasterRPC = "https://api.candide.dev/public/v3/11155111";
+const paymasterRPC = "https://api.candide.dev/public/v4/11155111";
 const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
 
 const erc20TokenAddress = "0xFa5854FBf9964330d761961F46565AB7326e5a3b"; // CTT on sepolia testnet

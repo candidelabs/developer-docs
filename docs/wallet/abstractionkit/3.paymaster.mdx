@@ -49,6 +49,8 @@ import {
 
 Use `Erc7677Paymaster` to sponsor gas or let users pay gas in an ERC-20 token. It implements the standard [ERC-7677](https://eips.ethereum.org/EIPS/eip-7677) protocol, so it works with Candide and any other compliant provider. AbstractionKit also has a Candide-specific client, [`CandidePaymaster`](/wallet/abstractionkit/candide-paymaster), for two-phase paymaster signing and Candide's token APIs.
 
+For Candide, pass the same [v4 endpoint](/wallet/paymaster/rpc-methods/#evm-endpoints) to the Paymaster and Bundler. If you pin `paymasterAddress`, use the [v4 contract for your EntryPoint](/wallet/technical-reference/deployments/#candide-paymaster-v4).
+
 ## Methods at a Glance
 
 | Method | Signature | Returns |
@@ -94,7 +96,7 @@ import { Erc7677Paymaster } from "abstractionkit";
 ```ts title="example.ts"
 import { Erc7677Paymaster } from "abstractionkit";
 
-const bundlerRpc = "https://api.candide.dev/public/v3/11155111";
+const bundlerRpc = "https://api.candide.dev/public/v4/11155111";
 const paymaster = new Erc7677Paymaster(bundlerRpc);
 
 // Use createUserOperation() to help you construct a userOp
@@ -111,12 +113,12 @@ userOperation = sponsoredOp;
 
 #### ERC-20 token sponsorship
 
-Passing `{ token }` in the context triggers the ERC-20 gas flow automatically. For Candide and Pimlico the exchange rate is fetched for you; for unknown providers, supply `exchangeRate` in the context. `tokenQuote` surfaces the exchange rate, token cost, approval spender (`paymaster`), and `approveAmount` applied to the UserOperation so you can display the charge to the user without a second round trip. `tokenCost` leaves out the paymaster's post-operation overhead and markup, so for the most the user can be charged use [`decodeTokenQuote`](#decodetokenquote).
+Passing `{ token }` in the context triggers the ERC-20 gas flow automatically. For Candide and Pimlico the exchange rate is fetched for you; for unknown providers, supply `exchangeRate` in the context. `tokenQuote` surfaces the exchange rate, token cost, approval spender (`paymaster`), and `approveAmount` applied to the UserOperation so you can display the charge to the user without a second round trip. `tokenCost` leaves out the paymaster's post-operation overhead and markup, so it is an estimate. For supported deployments, [`decodeTokenQuote`](#decodetokenquote) returns the maximum charge.
 
 Pass `paymasterAddress` in the context to pin the paymaster you expect. If the detected provider quotes a different paymaster, the flow throws a `PAYMASTER_ERROR` before building any approval. The flow also throws a `PAYMASTER_ERROR` if the final `pm_getPaymasterData` response is missing a paymaster or names a different one than the approval spender.
 
 ```ts title="example.ts"
-const bundlerRpc = "https://api.candide.dev/public/v3/11155111";
+const bundlerRpc = "https://api.candide.dev/public/v4/11155111";
 const tokenAddress = "0xFa5854FBf9964330d761961F46565AB7326e5a3b"; // Candide Test Token (CTT) on Sepolia, supported by the Candide paymaster
 
 // Candide or Pimlico (auto-detected): exchange rate fetched from the RPC
@@ -140,7 +142,9 @@ const { userOperation: tokenOp2 } = await paymaster.createPaymasterUserOperation
 userOperation = tokenOp2;
 ```
 
-The prepended `approve` grants twice the quoted token cost by default. To choose the allowance, pass `approveAmount` (a `bigint` in the token's smallest unit) in the fifth argument, `overrides`. The flow throws a `PAYMASTER_ERROR` if it is below the quoted token cost. It is ignored when no approval is built, such as for sponsored operations.
+The prepended `approve` grants twice the quoted token cost by default. Candide Paymaster v4 rejects unlimited approvals and caps the remaining allowance after it collects the fee. Keep the default unless you need a specific spending limit.
+
+To choose the allowance, pass `approveAmount` (a `bigint` in the token's smallest unit) in the fifth argument, `overrides`. The flow throws a `PAYMASTER_ERROR` if it is below the quoted token cost. It is ignored when no approval is built, such as for sponsored operations.
 
 ```ts title="example.ts"
 const { userOperation: cappedOp, tokenQuote: cappedQuote } = await paymaster.createPaymasterUserOperation(
@@ -148,7 +152,7 @@ const { userOperation: cappedOp, tokenQuote: cappedQuote } = await paymaster.cre
   userOperation,
   bundlerRpc,
   { token: tokenAddress },
-  { approveAmount: 5_000_000n }, // at most 5 tokens with 6 decimals
+  { approveAmount: userApprovedAmount }, // in the token's smallest unit
 );
 ```
 
@@ -162,7 +166,9 @@ The context object is forwarded to the paymaster RPC as the fourth argument of `
 
 Reads the token payment a finished UserOperation commits to from the paymaster data the paymaster signed: the paymaster, token, exchange rate, validity window, and `maxTokenCost`, the most the user can be charged. In Candide's on-chain markup mode, the markup is read from the paymaster contract when `decodeTokenQuote` runs, so `maxTokenCost` reflects the markup at that moment. This is useful for co-signers who did not build the UserOperation and never saw its `TokenQuote`, so they can check the charge before signing.
 
-`decodeTokenQuote` is a static method and needs no paymaster URL. It is available on both `CandidePaymaster` and `Erc7677Paymaster`, and works for any account, whichever client built the UserOperation. It supports Candide's token paymasters on EntryPoint v0.6 to v0.9 and Pimlico's on v0.6 to v0.8, identified by the paymaster address on the UserOperation.
+`decodeTokenQuote` is a static method on both `CandidePaymaster` and `Erc7677Paymaster`. It identifies the deployment by the paymaster address on the UserOperation and needs no paymaster URL.
+
+**Paymaster v4 compatibility.** The [built-in address list in AbstractionKit v2.1.0](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/paymaster/decodeTokenQuote.ts#L65-L73) covers Candide's previous deployments. Calling `decodeTokenQuote` with a v4 address in that version throws `PAYMASTER_ERROR`. If you use this helper, check that your SDK supports the v4 deployment. Changing the endpoint alone does not update the decoder.
 
 - Returns `null` when the UserOperation has no paymaster or is sponsored (no token payment).
 - Throws a `PAYMASTER_ERROR` if the paymaster is not a known deployment, and `BAD_DATA` if the paymaster data cannot be read.

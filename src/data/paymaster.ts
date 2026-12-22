@@ -146,9 +146,7 @@ export const tokensParametersV2 = [
   },
 ];
 
-// Paymaster V3
-
-// Common
+// EVM Paymaster RPC fields shared across EntryPoint versions
 
 export const candidePaymasterContext = [
   {
@@ -171,7 +169,7 @@ export const candidePaymasterContext = [
   },
 ];
 
-export const tokensParametersV3 = [
+export const supportedERC20TokenFields = [
   {
     key: "name",
     type: "string",
@@ -513,7 +511,7 @@ export const tokenQuoteType = [
     key: "tokenCost",
     type: "bigint",
     description:
-      "The UserOperation's maximum gas cost at exchangeRate, in the token's smallest unit. Leaves out the paymaster's post-operation overhead and markup, so the paymaster can charge more: use decodeTokenQuote for the maximum charge (maxTokenCost)",
+      "Estimated gas cost at exchangeRate, in the token's smallest unit. The final charge can be higher because this estimate excludes post-operation overhead and markup. For deployments supported by your SDK, decodeTokenQuote returns maxTokenCost.",
   },
   {
     key: "paymaster",

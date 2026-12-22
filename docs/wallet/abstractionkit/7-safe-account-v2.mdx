@@ -200,7 +200,7 @@ This example mints the same NFT twice in a single UserOperation.
 import { MetaTransaction } from "abstractionkit";
 
 const jsonRpcNodeProvider = "https://ethereum-sepolia-rpc.publicnode.com";
-const bundlerUrl = "https://api.candide.dev/public/v3/11155111";
+const bundlerUrl = "https://api.candide.dev/public/v4/11155111";
 
 const transaction: MetaTransaction = {
     to: "0xD9de104e3386d9A45a61BcE269c43E48B534e4E7", // NFT contract address
@@ -488,7 +488,7 @@ import {
   UserOperationV6
 } from "abstractionkit";
 
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 
 const ownerPublicAddress = "0xBdbc5FBC9cA8C3F514D073eC3de840Ac84FC6D31";
 const smartAccount = SafeAccount.initializeNewAccount([ownerPublicAddress])

@@ -22,10 +22,10 @@ We highlight here the main features and the changelog for developers integrating
 
 - **EntryPoint v0.7 Support**:
   - Added support for **EntryPoint v0.7** in the [Bundler](/wallet/abstractionkit/bundler) class.
-  - Added support for **EntryPoint v0.7** in the [CandidePaymaster](/wallet/abstractionkit/paymaster) class.
+  - Added support for **EntryPoint v0.7** in the [CandidePaymaster](/wallet/abstractionkit/candide-paymaster/) class.
   
 - **CandidePaymaster**:
-  - Integrated support for Candide Paymaster API V3, that introduces Gas Policies sponsorship.
+  - Added gas policy sponsorship through Candide Paymaster API v3. For current integrations, use [Paymaster v4](/blog/paymaster-v4/).
 
 - **SafeAccountV0.3.0**:
   - Added support for [**SafeAccountV0_3_0**](/wallet/abstractionkit/safe-account-v3), which includes compatibility with **ERC-4337 EntryPoint v0.7**.
@@ -37,16 +37,16 @@ We highlight here the main features and the changelog for developers integrating
 ## Breaking Changes
 
 1. **CandidePaymaster**:
-   - The [`createSponsorPaymasterUserOperation`](/wallet/abstractionkit/paymaster/#createsponsorpaymasteruseroperation) method now returns both the **sponsored user operation** and **sponsor metadata**. Update your code as follows:
+   - The [`createSponsorPaymasterUserOperation`](/wallet/abstractionkit/candide-paymaster/#createsponsorpaymasteruseroperation) method now returns both the **sponsored user operation** and **sponsor metadata**. Update your code as follows:
 
    ```js
    import { CandidePaymaster } from "abstractionkit";
 
-   const paymasterRpc = "https://api.candide.dev/public/v3/11155111";
-   const paymaster: CandidePaymaster = new CandidePaymaster(paymasterRPC);
+   const paymasterRPC = "https://api.candide.dev/public/v4/11155111";
+   const paymaster = new CandidePaymaster(paymasterRPC);
 
    // Construct user operation using createUserOperation()
-   const userOperation = smartAccount.createUserOperation(..);
+   const userOperation = await smartAccount.createUserOperation(/* ... */);
    
    // New return structure
    //highlight-start

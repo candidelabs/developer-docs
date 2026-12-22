@@ -140,7 +140,7 @@ In this step, we demonstrate how to use [ERC-7677](https://eips.ethereum.org/EIP
 between the app and the wallet.
 
 1. Create an App on [dashboard.candide.dev/api-keys](https://dashboard.candide.dev/api-keys)
-2. Copy the paymaster URL link with the API key and fill in the `paymasterUrl`
+2. Set `paymasterUrl` to your [authenticated v4 endpoint](/wallet/api/authenticated-endpoints/).
 3. [Set up a public gas policy](/instagas/usecases/#for-dapps-and-protocols) and customise it with [your rules](/instagas/gas-policies/)
 
 
@@ -153,7 +153,7 @@ const { sendCallsAsync, data: id } = useSendCalls(); // to send batch & sponsore
 const { sendTransactionAsync } = useSendTransaction(); // to send standard tx
 const chainId = useChainId();
 
-const paymasterUrl = "https://api.candide.dev/api/v3/CHAIN_ID/API_KEY";
+const paymasterUrl = "https://api.candide.dev/api/v4/CHAIN_ID/API_KEY";
 const sponsorshipPolicyId = process.env.SPONSORSHIP_POLICY_ID;
 
 const tx = {

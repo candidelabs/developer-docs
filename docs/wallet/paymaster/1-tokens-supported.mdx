@@ -29,6 +29,8 @@ import {
 
 Candide's Paymaster lets users pay gas with supported tokens instead of a network's native token. Visit the [dashboard](https://dashboard.candide.dev) to get an API key.
 
+On EVM networks, use [Paymaster v4](/wallet/paymaster/rpc-methods/#evm-endpoints). For ERC-20 approvals, use the `paymasterMetadata.address` returned for your EntryPoint version. The paymaster rejects unlimited approvals.
+
 The tables below show the documented baseline. Availability can vary by API key, so use these methods as the source of truth:
 
 - On EVM networks, call [`pm_supportedERC20Tokens`](/wallet/paymaster/rpc-methods/#pm_supportederc20tokens) or use the SDK's [`fetchSupportedERC20TokensAndPaymasterMetadata`](/wallet/abstractionkit/candide-paymaster/#fetchsupportederc20tokensandpaymastermetadata) method

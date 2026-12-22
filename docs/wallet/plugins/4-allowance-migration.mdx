@@ -114,7 +114,7 @@ let userOp = await safeAccount.createUserOperation(
 );
 
 // Sponsor gas, so the account does not need ETH
-// On Sepolia: PAYMASTER_URL=https://api.candide.dev/public/v3/11155111
+// On Sepolia: PAYMASTER_URL=https://api.candide.dev/public/v4/11155111
 const paymaster = new Erc7677Paymaster(process.env.PAYMASTER_URL as string);
 const { userOperation: sponsoredUserOp } = await paymaster.createPaymasterUserOperation(
   safeAccount,

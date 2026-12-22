@@ -26,7 +26,7 @@ Candide Paymaster v4 is live. It gives apps a safer, more efficient way to spons
 
 ## How to migrate
 
-**Replace `/v3/` with `/v4/`** in your unified EVM endpoint URL. Keep your chain ID and API key. The Bundler shares the same URL as the Paymaster, so if you configure them separately, update both.
+**Replace `/v3/` with `/v4/`** in your unified EVM endpoint URL. Keep your chain ID and API key. The [Bundler](/wallet/bundler/rpc-methods/) shares the same URL as the [Paymaster](/wallet/paymaster/rpc-methods/), so if you configure them separately, update both.
 
 **Sepolia with an API key**
 
@@ -46,7 +46,7 @@ There are **no breaking API changes**. Your existing RPC calls work as before. O
 
 ## Candide Paymaster v4 contract addresses
 
-If your app always reads the paymaster address from the API, changing the URL is enough.
+If your app reads the paymaster address from the API, it picks up the new address automatically. If you use AbstractionKit’s [`decodeTokenQuote`](/wallet/abstractionkit/paymaster/#decodetokenquote), check that your SDK recognizes v4 addresses. AbstractionKit v2.1.0 omits them from its built-in list.
 
 **If your app hardcodes a paymaster address**, replace it with the v4 address for your current EntryPoint version. Check your allowlists and any code that sets the spender for ERC-20 approvals.
 

@@ -1,30 +1,34 @@
 ---
 slug: public-endpoints
-title: Public Endpoints 
-description: Candide provides public endpoints for our Bundler and Paymaster. No API required. Available on mainnets and testnets
+title: Public Endpoints
+description: Try Candide's EVM Bundler and Paymaster v4 or the Solana Paymaster without an API key.
 image: /img/posters/voltaire-meta.png
 authors: [sherif]
 ---
 
-Candide provides public endpoints for our **Bundler** and **Paymaster**. No API required. Available on mainnets and testnets.
+Candide's public endpoints let you try the **Bundler** and **Paymaster** on mainnets and testnets without an API key.
 
 ## Endpoint URL Format
 
-All our public endpoints use the same simple URL format. Just add the **chain ID** for the network you want to use.
+### EVM
 
-**Base URL:**
+Use the same v4 URL for the Bundler and Paymaster. Replace `{CHAIN_ID}` with the network's numeric chain ID.
 
 ```
-https://api.candide.dev/public/v3/
+https://api.candide.dev/public/v4/{CHAIN_ID}
 ```
 
 **Example (Sepolia Testnet - Chain ID 11155111):**
 
 ```
-https://api.candide.dev/public/v3/11155111
+https://api.candide.dev/public/v4/11155111
 ```
 
-**Solana:** use the network name instead of a chain ID. These serve the [Solana Paymaster API](/wallet/solana-paymaster/rpc-methods/).
+Already using v3 on EVM? [Migrate to v4](/blog/paymaster-v4/#how-to-migrate) by **January 31, 2027**. Replace `/v3/` with `/v4/` and update any hardcoded [paymaster addresses](/wallet/technical-reference/deployments/#candide-paymaster-v4).
+
+### Solana
+
+The [Solana Paymaster API](/wallet/solana-paymaster/rpc-methods/) uses network names and keeps its v3 URLs.
 
 ```
 https://api.candide.dev/public/v3/solana

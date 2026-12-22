@@ -48,8 +48,8 @@ npm i abstractionkit dotenv ethers
 ```bash title=".env"
 CHAIN_ID=11155111
 JSON_RPC_NODE_PROVIDER=https://ethereum-sepolia-rpc.publicnode.com
-BUNDLER_URL=https://api.candide.dev/public/v3/11155111
-PAYMASTER_URL=https://api.candide.dev/public/v3/11155111
+BUNDLER_URL=https://api.candide.dev/public/v4/11155111
+PAYMASTER_URL=https://api.candide.dev/public/v4/11155111
 ```
 
 4. Create an empty file and a function to run your script
@@ -251,22 +251,22 @@ Example output:
 UserOperation sent. Waiting to be included ......
 Useroperation receipt received.
 {
-  userOpHash: '0x423f2d032e542793a8824b743b85e808e7281ee77c34cb3bbe8ac1dfaa0f9948',
+  userOpHash: '0x...',
   entryPoint: '0x433709009B8330FDa32311DF1C2AFA402eD8D009',
   sender: '0x4a3480e64915d31a73c94c7407175ce29aaeb666',
   nonce: 0n,
-  paymaster: '0xca944fb73fa5191969014ded9bb075381d59c7de',
+  paymaster: '0xCaD1DE79f813CC0D724821cA165d042a669e6F49',
   actualGasCost: 73744944n,
   actualGasUsed: 945448n,
   success: true,
   // ...
   receipt: {
     // ...
-    transactionHash: '0x024262b7f994c838cf2a777313ebdcf7464df6f7ad5de826b489504a6c558c80',
+    transactionHash: '0x...',
     // ...
   }
 }
-EOA upgraded to a Smart Account and minted two NFTs! The transaction hash is : 0x024262b7f994c838cf2a777313ebdcf7464df6f7ad5de826b489504a6c558c80
+EOA upgraded to a Smart Account and minted two NFTs! The transaction hash is : 0x...
 ```
 
 You can look up the hash on explorers that support user operations like [Blockscout](https://www.blockscout.com/).

@@ -25,7 +25,7 @@ import { userOperationReturnParamsV06, userOperationParamV07, userOperationParam
 
 The `Bundler` class provides access to ERC-4337 Bundler JSON-RPC API methods for estimating user operation gas and sending user operations.
 
-The `Bundler` class creates a Bundler instance with a [Bundler RPC URL](/wallet/api/supported-networks/) or an EIP-1193-shaped `Transport`.
+The `Bundler` class accepts a Bundler RPC URL or an EIP-1193-shaped `Transport`. For Candide, use the same [v4 endpoint](/wallet/paymaster/rpc-methods/#evm-endpoints) as the Paymaster.
 
 ## Usage
 
@@ -40,7 +40,7 @@ import { Bundler } from "abstractionkit";
 Initialize a Bundler with your desired bundler RPC URL:
 
 ```ts
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 
 const bundler: Bundler = new Bundler(bundlerRPC);
 ```
@@ -51,7 +51,7 @@ You can also pass a custom transport when you need request cancellation, custom 
 import { Bundler, HttpTransport } from "abstractionkit";
 
 const bundler = new Bundler(
-  new HttpTransport("https://api.candide.dev/public/v3/11155111"),
+  new HttpTransport("https://api.candide.dev/public/v4/11155111"),
 );
 ```
 
@@ -83,7 +83,7 @@ Returns the chain ID of the network the bundler is operating on.
 ```ts title="example.ts"
 import { Bundler } from "abstractionkit";
 
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 const bundler: Bundler = new Bundler(bundlerRPC);
 // highlight-start
 const getChainId = await bundler.chainId();
@@ -121,7 +121,7 @@ Returns the list of the entryPoint addresses supported by the bundler
 ```ts title="example.ts"
 import { Bundler } from "abstractionkit";
 
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 const bundler: Bundler = new Bundler(bundlerRPC);
 //highlight-start
 const entrypointAddresses = await bundler.supportedEntryPoints();
@@ -167,7 +167,7 @@ See a full example in [getting-started guide](/wallet/guides/getting-started/)
 ```ts title="example.ts"
 import { Bundler, UserOperationV7 } from "abstractionkit";
 
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 const bundler: Bundler = new Bundler(bundlerRPC);
 
 // Use createUserOperation() to help you construct the userOp below
@@ -224,7 +224,7 @@ See a full example in [getting-started guide](/wallet/guides/getting-started/)
 ```ts title="example.ts"
 import { Bundler } from "abstractionkit";
 
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 const bundler: Bundler = new Bundler(bundlerRPC);
 const entrypointAddress = "0x0000000071727De22E5E9d8BAf0edAc6f37da032";
 // Use createUserOperation() to help you construct the userOp below
@@ -285,9 +285,9 @@ Returns a UserOperation by its hash returned from sendUserOperation, or `null` i
 ```ts title="example.ts"
 import { Bundler } from "abstractionkit";
 
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 const bundler: Bundler = new Bundler(bundlerRPC);
-const userOperationHash = "0xbd2cf2185876fbc6eccfdcb9e7a6d606f1032fd0f38b3a3c7ddf7d59d605f0e4";
+const userOperationHash = process.env.USER_OPERATION_HASH as string; // Hash returned by sendUserOperation
 
 // highlight-start
 const userOperation = await bundler.getUserOperationByHash(userOperationHash);
@@ -323,18 +323,18 @@ const userOperation = await bundler.getUserOperationByHash(userOperationHash);
     preVerificationGas: 156613n,
     maxFeePerGas: 81n,
     maxPriorityFeePerGas: 60n,
-    signature: '0x000000000000000000000000212d51e75ca2e4746871f513d66c894a30eba632eac111d11fe85222dce69e1e45171d57cb6227a08f11d72df2ab5b43a5d4aa88cd968e7cac6f4071ab1418e31b',
+    signature: '0x...',
     factory: '0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67',
     factoryData: '0x1688f0b900000000000000000000000029fcb43b46531bca003ddc8fcb67ffe91900c762...',
-    paymaster: '0x8b1f6cb5d062aa2Ce8d581942bbb960420d875BA',
+    paymaster: '0xcad1De654b0e902FC0213775ddfbee4596A7df47',
     paymasterVerificationGasLimit: 70000n,
     paymasterPostOpGasLimit: 75000n,
-    paymasterData: '0x020000006af4e2d3b8a968ac2badf864ae5455aa2c9c46e9ba110b3214e06bbfdbb31c67d7b68d766ef58bb72181301b09dc17b080c23e7f8a3ec784d2ecc73dcf00e9bf57e021cd1c'
+    paymasterData: '0x...'
   },
   entryPoint: '0x0000000071727De22E5E9d8BAf0edAc6f37da032',
   blockNumber: 12114483n,
-  blockHash: '0x634d29185efba9d6ef6f98a6c547a50b71c021c3a78c389828970ca772181478',
-  transactionHash: '0x3a69747ddf810c6f908036782319b75e24bd535bb4b9f880feecdedd301a075b'
+  blockHash: '0x...',
+  transactionHash: '0x...'
 }
 ```
 </details>
@@ -355,9 +355,9 @@ Returns the receipt of a UserOperation by its hash returned from `sendUserOperat
 ```ts title="example.ts"
 import { Bundler } from "abstractionkit";
 
-const bundlerRPC = "https://api.candide.dev/public/v3/11155111";
+const bundlerRPC = "https://api.candide.dev/public/v4/11155111";
 const bundler: Bundler = new Bundler(bundlerRPC);
-const userOperationHash = "0xbd2cf2185876fbc6eccfdcb9e7a6d606f1032fd0f38b3a3c7ddf7d59d605f0e4";
+const userOperationHash = process.env.USER_OPERATION_HASH as string; // Hash returned by sendUserOperation
 
 // highlight-start
 const userOperationReceipt = await bundler.getUserOperationReceipt(
@@ -381,11 +381,11 @@ const userOperationReceipt = await bundler.getUserOperationReceipt(
 
 ```ts
 {
-  userOpHash: '0xbd2cf2185876fbc6eccfdcb9e7a6d606f1032fd0f38b3a3c7ddf7d59d605f0e4',
+  userOpHash: '0x...',
   entryPoint: '0x0000000071727De22E5E9d8BAf0edAc6f37da032',
   sender: '0x4604a50478f900dbbb6dc5b3f2fd4d498bc8939d',
   nonce: 0n,
-  paymaster: '0x8b1f6cb5d062aa2ce8d581942bbb960420d875ba',
+  paymaster: '0xcad1De654b0e902FC0213775ddfbee4596A7df47',
   actualGasCost: 161556241n,
   actualGasUsed: 2098133n,
   success: true,
@@ -394,29 +394,29 @@ const userOperationReceipt = await bundler.getUserOperationReceipt(
       address: '0x0000000071727de22e5e9d8baf0edac6f37da032',
       topics: [
         '0x49628fd1471006c1482da88028e9ce4dbb080b815c9b0344d39e5a8e6ec1419f',
-        '0xbd2cf2185876fbc6eccfdcb9e7a6d606f1032fd0f38b3a3c7ddf7d59d605f0e4',
+        '0x...',
         '0x0000000000000000000000004604a50478f900dbbb6dc5b3f2fd4d498bc8939d',
-        '0x0000000000000000000000008b1f6cb5d062aa2ce8d581942bbb960420d875ba'
+        '0x000000000000000000000000cad1de654b0e902fc0213775ddfbee4596a7df47'
       ],
       data: '0x0000000000000000000000000000000000000000000000000000000000000000...',
-      blockHash: '0x634d29185efba9d6ef6f98a6c547a50b71c021c3a78c389828970ca772181478',
+      blockHash: '0x...',
       blockNumber: '0xb8da33',
       blockTimestamp: '0x6af4e230',
-      transactionHash: '0x3a69747ddf810c6f908036782319b75e24bd535bb4b9f880feecdedd301a075b',
+      transactionHash: '0x...',
       transactionIndex: '0xb',
       logIndex: '0x17',
       removed: false
     }
   ],
   receipt: {
-    blockHash: '0x634d29185efba9d6ef6f98a6c547a50b71c021c3a78c389828970ca772181478',
+    blockHash: '0x...',
     blockNumber: 12114483n,
     from: '0x3cfdc212769c890907bce93d3d8c2c53de6a7a89',
     cumulativeGasUsed: 7840335n,
     gasUsed: 1974796n,
     logs: [ /* every log in the bundle transaction, same shape as above */ ],
     logsBloom: '0x00000400001810000000000100000000...',
-    transactionHash: '0x3a69747ddf810c6f908036782319b75e24bd535bb4b9f880feecdedd301a075b',
+    transactionHash: '0x...',
     transactionIndex: 11n,
     effectiveGasPrice: 171n
   }

@@ -1,6 +1,6 @@
 ---
-title: Candide Paymaster V3 API Reference
-description: "Start here for Candide's EVM Paymaster JSON-RPC API on EntryPoint v0.9 and v0.8. Use the ERC-7677 methods pm_getPaymasterStubData and pm_getPaymasterData to sponsor gas or let users pay gas in ERC-20 tokens."
+title: Candide Paymaster v4 API Reference
+description: "Candide Paymaster v4 JSON-RPC API on EntryPoint v0.9 and v0.8. Use the ERC-7677 methods pm_getPaymasterStubData and pm_getPaymasterData to sponsor gas or let users pay gas in ERC-20 tokens."
 image: /img/posters/paymaster-meta.png
 keywords: [paymaster, gas sponsorship, pay gas in stablecoin, erc-7677, pm_getPaymasterStubData, pm_getPaymasterData]
 ---
@@ -12,7 +12,7 @@ import { DataTable } from "/src/components/Table";
 import { userOperationParamV07, userOperationParamV09 } from "/src/data/userOperation"
 import {
   candidePaymasterContext,
-  tokensParametersV3,
+  supportedERC20TokenFields,
   paymasterMetadataReturnParametersV07,
   pm_supportedEntryPointsReturnParams,
   pm_sponsorUserOperationReturnParamsV07,
@@ -20,11 +20,26 @@ import {
   pm_getPaymasterStubDataReturnV07,
 } from "/src/data/paymaster"
 
-# Paymaster API V3 RPC Methods
+# Paymaster v4 RPC Methods
 
-JSON-RPC API reference for Candide's Paymaster V3 service. Visit the [dashboard](https://dashboard.candide.dev) to get an API key for Candide's Paymaster.
+Candide Paymaster v4 sponsors gas or lets users pay fees in ERC-20 tokens. This reference covers EntryPoint v0.9 and v0.8. For older accounts, see [EntryPoint v0.7](/wallet/paymaster/rpc-methods-v07/) or [EntryPoint v0.6](/wallet/paymaster/rpc-methods-v06/).
 
-This page is the starting point for the EVM Paymaster API. It covers EntryPoint v0.9 and v0.8. The recommended path is the standard [ERC-7677](https://eips.ethereum.org/EIPS/eip-7677) pair: call `pm_getPaymasterStubData` before gas estimation, then `pm_getPaymasterData` for the final paymaster data. Accounts on older EntryPoints have their own pages: [EntryPoint v0.7](/wallet/paymaster/rpc-methods-v07) and [EntryPoint v0.6](/wallet/paymaster/rpc-methods-v06).
+For [ERC-7677](https://eips.ethereum.org/EIPS/eip-7677), call `pm_getPaymasterStubData` before gas estimation and `pm_getPaymasterData` for the final paymaster data.
+
+## EVM endpoints
+
+The Paymaster and [Bundler](/wallet/bundler/rpc-methods/) share one URL per chain. Use v4 for every supported EntryPoint version. Pass the EntryPoint address to methods that take an `entrypoint` parameter.
+
+| Access | URL |
+| --- | --- |
+| [Authenticated](/wallet/api/authenticated-endpoints/) | `https://api.candide.dev/api/v4/{CHAIN_ID}/{API_KEY}` |
+| [Public](/wallet/api/public-endpoints/) | `https://api.candide.dev/public/v4/{CHAIN_ID}` |
+
+Get an API key from the [Candide dashboard](https://dashboard.candide.dev) or use a public endpoint for testing.
+
+**v3 is deprecated.** [Switch to v4](/blog/paymaster-v4/#how-to-migrate) by **January 31, 2027**. Replace `/v3/` with `/v4/` in your unified URLs. The RPC methods and parameters are unchanged. Update any hardcoded [paymaster addresses](/wallet/technical-reference/deployments/#candide-paymaster-v4) for your EntryPoint version.
+
+For ERC-20 payments, get the approval spender from [`pm_supportedERC20Tokens`](#pm_supportederc20tokens-1) and approve only the amount needed for the operation. Paymaster v4 rejects unlimited approvals and caps the remaining allowance after it collects the fee.
 
 ## Endpoints at a Glance
 
@@ -85,7 +100,7 @@ To opt into parallelizable paymaster signing, set `context.signingPhase` to `"co
       "preVerificationGas": "0xe95c",
       "maxFeePerGas": "0x5f4ecdc0",
       "maxPriorityFeePerGas": "0x59682f00",
-      "paymaster": "0x..",
+      "paymaster": "0xCaD1DE79f813CC0D724821cA165d042a669e6F49",
       "paymasterVerificationGasLimit": "0x..",
       "paymasterPostOpGasLimit": "0x..",
       "paymasterData": "0x",
@@ -143,7 +158,7 @@ Same semantics, UserOp shape, and response shape as the [v0.8 method](#pm_sponso
 
 ### pm_supportedERC20Tokens
 
-Same semantics and response shape as the [v0.8 method](#pm_supportederc20tokens-1). Pass the v0.9 EntryPoint address as `params[0]`.
+Same semantics and response shape as the [v0.8 method](#pm_supportederc20tokens-1). Pass the v0.9 EntryPoint address as `params[0]`. The v4 response returns `0xCaD1DE79f813CC0D724821cA165d042a669e6F49` in `paymasterMetadata.address`.
 
 ```json
 {
@@ -225,7 +240,7 @@ If the paymaster rejects the UserOperation, it returns a standard JSON-RPC error
       "preVerificationGas": "0xe95c",
       "maxFeePerGas": "0x5f4ecdc0",
       "maxPriorityFeePerGas": "0x59682f00",
-      "paymaster": "0x..",
+      "paymaster": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
       "paymasterVerificationGasLimit": "0x..",
       "paymasterPostOpGasLimit": "0x..",
       "paymasterData": "0x",
@@ -246,7 +261,7 @@ If the paymaster rejects the UserOperation, it returns a standard JSON-RPC error
   "jsonrpc": "2.0",
   "id": 0,
   "result": {
-    "paymaster": "0x..",
+    "paymaster": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
     "paymasterData": "0x..",
     "paymasterVerificationGasLimit": "0x..",
     "paymasterPostOpGasLimit": "0x..",
@@ -394,7 +409,7 @@ If the paymaster rejects the UserOperation, it returns a standard JSON-RPC error
       "preVerificationGas": "0xe95c",
       "maxFeePerGas": "0x5f4ecdc0",
       "maxPriorityFeePerGas": "0x59682f00",
-      "paymaster": "0x..",
+      "paymaster": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
       "paymasterVerificationGasLimit": "0x..",
       "paymasterPostOpGasLimit": "0x..",
       "paymasterData": "0x",
@@ -415,7 +430,7 @@ If the paymaster rejects the UserOperation, it returns a standard JSON-RPC error
   "jsonrpc": "2.0",
   "id": 0,
   "result": {
-    "paymaster": "0x..",
+    "paymaster": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
     "paymasterData": "0x..",
     "paymasterVerificationGasLimit": "0x..",
     "paymasterPostOpGasLimit": "0x..",
@@ -570,7 +585,7 @@ If the paymaster rejects the UserOperation, it returns a standard JSON-RPC error
       "preVerificationGas": "0xe95c",
       "maxFeePerGas": "0x5f4ecdc0",
       "maxPriorityFeePerGas": "0x59682f00",
-      "paymaster": "0x..",
+      "paymaster": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
       "paymasterVerificationGasLimit": "0x..",
       "paymasterPostOpGasLimit": "0x..",
       "paymasterData": "0x",
@@ -590,7 +605,7 @@ If the paymaster rejects the UserOperation, it returns a standard JSON-RPC error
   "jsonrpc": "2.0",
   "id": 0,
   "result": {
-    "paymaster": "0x..",
+    "paymaster": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
     "paymasterData": "0x..",
     "paymasterVerificationGasLimit": "0x..",
     "paymasterPostOpGasLimit": "0x..",
@@ -670,7 +685,7 @@ If the paymaster rejects the UserOperation, it returns a standard JSON-RPC error
 
 ### pm_supportedERC20Tokens
 
-Gets supported ERC-20 tokens for gas payments, alongside the paymaster metadata.
+Returns supported ERC-20 tokens and paymaster metadata for the requested EntryPoint. Use `paymasterMetadata.address` as the approval spender. Use the gas limits returned for each operation, which can vary by token and sponsorship type.
 
 #### Invocation
 
@@ -722,6 +737,8 @@ Gets supported ERC-20 tokens for gas payments, alongside the paymaster metadata.
 </TabItem>
 <TabItem value="response" label="Example Response">
 
+Sepolia response with one token shown and dummy data shortened.
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -731,21 +748,21 @@ Gets supported ERC-20 tokens for gas payments, alongside the paymaster metadata.
       "name": "CANDIDE Paymaster",
       "description": "CANDIDE Paymaster a fast, secure and feature-rich 4337 Paymaster",
       "icons": [],
-      "address": "0xa8151918EaC3818DEb713D3dBbB7930329fe86ed",
-      "sponsoredEventTopic": "0xa0..471",
+      "address": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
+      "sponsoredEventTopic": "0xa050a122b4c0e369e3385eb6b7cccd8019638b2764de67bec0af99130ddf8471",
       "dummyPaymasterAndData": {
-        "paymaster": "0x...",
+        "paymaster": "0xCaD1de98554447cC08779830D9513B9d96A9aF48",
         "paymasterData": "0x...",
-        "paymasterVerificationGasLimit": "0x...",
-        "paymasterPostOpGasLimit": "0x..."
+        "paymasterVerificationGasLimit": "0x016b48",
+        "paymasterPostOpGasLimit": "0xf618"
       }
     },
     "tokens": [{
-      "name": "Maker DAI",
-      "symbol": "DAI",
-      "address": "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+      "name": "Candide Test Token",
+      "symbol": "CTT",
+      "address": "0xFa5854FBf9964330d761961F46565AB7326e5a3b",
       "decimals": "0x12",
-      "exchangeRate": "0x0ddeb609310c89b1"
+      "exchangeRate": "0xde0b6b3a7640000"
     }]
   }
 }
@@ -775,7 +792,7 @@ Gets supported ERC-20 tokens for gas payments, alongside the paymaster metadata.
       <td align="left">tokens</td>
       <td align="left">
         <p>Object[]</p>
-        <DataTable items={tokensParametersV3} />
+        <DataTable items={supportedERC20TokenFields} />
       </td>
     </tr>
   </tbody>

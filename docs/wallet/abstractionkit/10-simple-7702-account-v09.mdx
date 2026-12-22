@@ -130,7 +130,7 @@ const transactions = [
 const userOperation = await smartAccount.createUserOperation(
   transactions,
   "https://ethereum-sepolia-rpc.publicnode.com", // provider RPC
-  "https://api.candide.dev/public/v3/11155111", // bundler RPC (must support EP v0.9)
+  "https://api.candide.dev/public/v4/11155111", // bundler RPC (must support EP v0.9)
   {
     eip7702Auth: {
       chainId, // chainId at which the account will be authorized
@@ -244,7 +244,7 @@ Sends a signed UserOperation to the bundler for execution on-chain.
 ```ts title="example.ts"
 const response = await smartAccount.sendUserOperation(
   userOperation,
-  "https://api.candide.dev/public/v3/11155111" // bundler URL (must support EP v0.9)
+  "https://api.candide.dev/public/v4/11155111" // bundler URL (must support EP v0.9)
 );
 
 console.log("UserOperation hash:", response.userOperationHash);
@@ -425,7 +425,7 @@ Estimates gas limits for a UserOperation using the bundler.
 const [preVerificationGas, verificationGasLimit, callGasLimit] =
   await smartAccount.estimateUserOperationGas(
     userOperation,
-    "https://api.candide.dev/public/v3/11155111",
+    "https://api.candide.dev/public/v4/11155111",
     {
       // Optional overrides
       stateOverrideSet: {...},
@@ -561,7 +561,7 @@ const userOperation = await smartAccount.createUserOperation(
 const userOperation = await smartAccount.createUserOperation(
   transactions,
   "https://ethereum-sepolia-rpc.publicnode.com", // Sepolia RPC
-  "https://api.candide.dev/public/v3/11155111", // Sepolia EP v0.9 bundler
+  "https://api.candide.dev/public/v4/11155111", // Sepolia EP v0.9 bundler
   {
     eip7702Auth: { chainId: 11155111n }, // Sepolia chainId
   }

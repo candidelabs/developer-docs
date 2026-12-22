@@ -1,12 +1,12 @@
 ---
 slug: authenticated-endpoints
 title: API Keys & Endpoints
-description: Authenticated Bundler and Paymaster endpoints for production. URL format, API key setup, and rate limits.
+description: Set up a shared v4 endpoint for Candide's EVM Bundler and Paymaster with a production API key.
 image: /img/posters/voltaire-meta.png
 keywords: [api key, bundler endpoint, paymaster endpoint, authentication, rate limits]
 ---
 
-Production integrations use authenticated endpoints with an API key. Get yours from [Candide's Dashboard](https://dashboard.candide.dev). No sales call required.
+Get an API key from [Candide's Dashboard](https://dashboard.candide.dev) to use the Bundler and Paymaster in production.
 
 :::info API keys and management keys are different
 This page covers runtime Bundler and Paymaster API keys. The [Platform API](/platform/overview) uses a separate team management key in an `Authorization: Bearer` header to create and maintain gas policies. Never expose a management key in client-side code.
@@ -14,28 +14,30 @@ This page covers runtime Bundler and Paymaster API keys. The [Platform API](/pla
 
 ## Endpoint URL Format
 
-One URL serves both the **Bundler** and **Paymaster** APIs. Add the chain ID and your API key:
+On EVM networks, one **v4** URL serves both the **Bundler** and **Paymaster** APIs. Use the chain ID and your API key.
 
 ```
-https://api.candide.dev/api/v3/{CHAIN_ID}/{API_KEY}
+https://api.candide.dev/api/v4/{CHAIN_ID}/{API_KEY}
 ```
 
 **Example (Sepolia Testnet - Chain ID 11155111):**
 
 ```
-https://api.candide.dev/api/v3/11155111/YOUR_API_KEY
+https://api.candide.dev/api/v4/11155111/YOUR_API_KEY
 ```
 
-The API key is a path segment: there are no separate auth headers.
+The API key goes in the URL. No separate authentication header is required.
 
-:::caution
-The older per-service URL formats (`/bundler/v3/` and `/paymaster/v3/` with chain names) are deprecated. Use the unified format above.
+:::caution Migrate by January 31, 2027
+The v3 EVM endpoints are deprecated. Replace `/v3/` with `/v4/` in your unified URL, keeping your chain ID and API key. If you configure the Bundler and Paymaster separately, update both. For older paths that use chain names, switch to the unified URL above. Update any hardcoded [paymaster addresses](/wallet/technical-reference/deployments/#candide-paymaster-v4). See the [migration examples](/blog/paymaster-v4/#how-to-migrate).
 :::
+
+For Solana, use the [Solana Paymaster endpoints](/wallet/solana-paymaster/rpc-methods/).
 
 ## Example Request
 
 ```bash
-curl https://api.candide.dev/api/v3/11155111/YOUR_API_KEY \
+curl https://api.candide.dev/api/v4/11155111/YOUR_API_KEY \
   -X POST \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc": "2.0", "id": 1, "method": "eth_supportedEntryPoints", "params": []}'
@@ -61,7 +63,7 @@ Pass the same URL wherever the SDK expects a bundler or paymaster endpoint:
 ```typescript
 import { Bundler, CandidePaymaster } from "abstractionkit";
 
-const endpoint = `https://api.candide.dev/api/v3/${chainId}/${apiKey}`;
+const endpoint = `https://api.candide.dev/api/v4/${chainId}/${apiKey}`;
 
 const bundler = new Bundler(endpoint);
 const paymaster = new CandidePaymaster(endpoint);
@@ -69,7 +71,7 @@ const paymaster = new CandidePaymaster(endpoint);
 
 ## Supported Methods & Networks
 
-The full [Bundler API](/wallet/bundler/rpc-methods/) and [Paymaster API](/wallet/paymaster/rpc-methods/) are available on every [supported network](/wallet/api/supported-networks/).
+See the [Bundler RPC methods](/wallet/bundler/rpc-methods/), [Paymaster v4 RPC methods](/wallet/paymaster/rpc-methods/) and [supported networks](/wallet/api/supported-networks/). Tempo and Tempo Testnet support the Bundler only.
 
 ## Rate Limits
 

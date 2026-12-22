@@ -21,11 +21,11 @@ We've unified our Bundler and Paymaster endpoints into a single URL for simplifi
 - **Bundler**: `https://api.candide.dev/bundler/v3/chain-name/API_KEY`
 - **Paymaster**: `https://api.candide.dev/paymaster/v3/chain-name/API_KEY`
 
-**After:**
+**Current unified endpoint (updated December 2026)**
 
-- **Bundler & Paymaster**: `https://api.candide.dev/api/v3/CHAIN_ID/API_KEY`
+- **Bundler & Paymaster**: `https://api.candide.dev/api/v4/CHAIN_ID/API_KEY`
 
-The old endpoints remain fully supported—no rush to migrate.
+The v3 endpoints are deprecated. [Migrate to v4](/blog/paymaster-v4/#how-to-migrate) by **January 31, 2027**.
 
 ## Additional Stablecoin Gas Payments
 
