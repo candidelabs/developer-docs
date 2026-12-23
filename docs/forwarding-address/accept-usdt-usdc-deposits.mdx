@@ -118,7 +118,7 @@ Each forward has a `status` of `pending`, `delivered`, `failed`, or `unknown`. T
 You choose who pays the forwarding fee with the policy's [**Sponsorship** toggle](./forwarder-policies.mdx#general-rules):
 
 - **On:** your policy pays the fee and the user receives the full deposit. The policy needs a balance for this to work. Deposits are held when its balance or limits cannot cover the fee.
-- **Off:** the fee comes out of the deposit. Call [`forwarding_estimateOutput`](./api-reference.mdx#forwarding_estimateoutput) to show what the recipient will get.
+- **Off (default):** the fee comes out of the deposit. Call [`forwarding_estimateOutput`](./api-reference.mdx#forwarding_estimateoutput) to show what the recipient will get.
 
 ## Next Steps
 
