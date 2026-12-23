@@ -23,7 +23,7 @@ A connected wallet tells your app which network the user is on and which transac
 | Without a connected wallet | What to do |
 |----------------------------|------------|
 | You cannot stop a transfer of the wrong token or on the wrong network | Ask for the token and network first, offering only what [`forwarding_getRoutes`](./api-reference.mdx#forwarding_getroutes) returns |
-| You cannot validate the amount | Show the [minimum](./api-reference.mdx#forwarding_getminimumamount) for that token and network. Deposits below it are held and add up until they reach it |
+| You cannot validate the amount | Show the [minimum](./api-reference.mdx#forwarding_getminimumamount) for that token and network. Deposits below it are held, and deposits of the same token on the same network add up until they reach it |
 | You do not get a transaction hash | Poll [`forwarding_getForwardsByRecipient`](./api-reference.mdx#forwarding_getforwardsbyrecipient) and match `proxyAddress` to the address you showed |
 | The user may have no key on the source chain, for example when sending from an exchange | Set `custodialWithdrawer` to your company's secure wallet, so stuck funds [can be recovered](./integration-guide.mdx#the-custodialwithdrawer-role) |
 | The user may save the address and send to it later | Renew the activation each time you show it. A deposit made after monitoring expires [waits at the address](./integration-guide.mdx#keeping-addresses-alive) until you reactivate it |
@@ -31,9 +31,9 @@ A connected wallet tells your app which network the user is on and which transac
 ## What to Show on the Deposit Screen
 
 1. **Token and network.** The user picks the token they hold and the network they will send on. Show the token's contract address, since the same symbol can refer to different contracts.
-2. **Minimum.** It depends on the token and both chains, so request it once those are chosen.
+2. **Minimum.** It depends on the token and both chains, so request it once those are chosen. If no bridge is available, do not offer that choice.
 3. **Address.** Activate it, then show it with a QR code and a copy button. The address is the same for every supported source chain.
-4. **Status.** Show a deposit once it appears as `pending`, then update it when it is delivered.
+4. **Status.** Show each deposit with its current status, and keep polling until it is `delivered` or `failed`. Deposits made on the destination chain itself are `delivered` immediately.
 
 If the destination is Tron, tell users not to send to the address on Tron itself. [Tron is a destination only](./api-reference.mdx#tron-destinations).
 

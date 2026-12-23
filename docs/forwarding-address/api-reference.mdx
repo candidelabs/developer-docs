@@ -153,7 +153,7 @@ Response:
 
 | Field | Description |
 |-------|-------------|
-| `bridges` | Object keyed by bridge identifier (`across`, `oft`, `same_chain`, or `multi_hop`). A `multi_hop` entry covers the whole route, and its minimum is higher than a single bridge's. Only the bridges currently available for the route appear, so the object can be empty. Each entry contains a `minAmount` in the smallest unit of the source token. A deposit below every available bridge's minimum is held at the address, and deposits add up until they reach the minimum |
+| `bridges` | Object keyed by bridge identifier (`across`, `oft`, `same_chain`, or `multi_hop`). A `multi_hop` entry covers the whole route, and its minimum is higher than a single bridge's. Only the bridges currently available for the route appear, so the object can be empty: do not offer the route until a bridge is available. Each entry contains a `minAmount` in the smallest unit of the source token. A deposit below every available bridge's minimum is held at the address, and deposits of the same token on the same chain add up until they reach the minimum |
 
 ---
 

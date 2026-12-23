@@ -90,7 +90,9 @@ export async function getMinimum(sourceChainId, token) {
 }
 ```
 
-Deposits below the minimum are held at the address and add up until they reach it.
+If `getMinimum` returns `null`, no bridge is available right now: do not offer that token and network, and check again later.
+
+Deposits below the minimum are held at the address. Deposits of the same token on the same network add up until they reach it.
 
 Show the token, the network, and the minimum next to the address. Tokens that are not on the route [need manual recovery](./integration-guide.mdx#gotchas).
 
@@ -99,15 +101,18 @@ Show the token, the network, and the minimum next to the address. Tokens that ar
 There is no webhook, so poll by recipient and keep the forwards that belong to this address:
 
 ```js title="deposits.mjs"
-export async function getDeposits(recipient, depositAddress) {
-  // Newest first, 100 per page. Pass nextCursor as cursor for older ones.
-  const { forwards } = await rpc("forwarding_getForwardsByRecipient", {
+export async function getDeposits(recipient, depositAddress, cursor) {
+  // Newest first, 100 per page. Pass nextCursor back as cursor for older ones,
+  // even when a page has no deposits for this address.
+  const { forwards, nextCursor } = await rpc("forwarding_getForwardsByRecipient", {
     recipient,
     destinationChainId: DESTINATION_CHAIN_ID,
+    cursor,
   });
-  return forwards.filter(
+  const deposits = forwards.filter(
     ({ proxyAddress }) => proxyAddress?.toLowerCase() === depositAddress.toLowerCase(),
   );
+  return { deposits, nextCursor };
 }
 ```
 
