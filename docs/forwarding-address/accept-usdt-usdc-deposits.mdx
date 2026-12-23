@@ -1,0 +1,128 @@
+---
+title: "Accept USDT and USDC Deposits from Any Supported Chain"
+description: "Generate one deposit address with an API, accept USDT or USDC on any supported chain, and receive the funds on a single destination chain. Server-side JavaScript example."
+keywords:
+  - accept USDT deposits
+  - accept USDC deposits
+  - deposit address API
+  - smart deposit address
+  - universal deposit address
+  - cross-chain deposit
+---
+
+# Accept USDT and USDC Deposits from Any Supported Chain
+
+Create one [Forwarding Address](./overview.mdx) per user with a single API call. The user sends USDT or USDC to it on any supported chain, and the funds are forwarded to that user's address on the destination chain you chose.
+
+You need a team API key and a forwarder policy's bearer token. Both are self-serve: see [Getting Access](./integration-guide.mdx#getting-access). Run the code below on your server, because the bearer token must not reach the browser.
+
+## 1. Choose What to Accept
+
+Support is defined per source chain, destination chain, and token, so a pair of chains may carry USDC but not USDT. Check [Supported Chains and Tokens](./supported-chains-and-tokens.mdx) for your destination, then read the live routes in code:
+
+```js title="deposits.mjs"
+const API_URL = `https://api.candide.dev/forwarder/v3/${process.env.CANDIDE_API_KEY}`;
+
+const DESTINATION_CHAIN_ID = 42161; // Arbitrum
+const SOURCE_CHAIN_IDS = [1, 8453, 42161]; // Ethereum, Base, Arbitrum
+
+async function rpc(method, params, headers = {}) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: [params] }),
+  });
+  const { result, error } = await response.json();
+  if (error) throw new Error(`${method}: ${error.message} (${error.code})`);
+  return result;
+}
+
+// Tokens each source chain accepts for your destination
+export async function getAcceptedTokens() {
+  const results = await Promise.all(
+    SOURCE_CHAIN_IDS.map((sourceChainId) => rpc("forwarding_getRoutes", { sourceChainId })),
+  );
+  return results
+    .flatMap(({ routes }) => routes)
+    .filter((route) => route.destinationChainId === DESTINATION_CHAIN_ID);
+}
+```
+
+Match tokens by contract address, not by symbol. USDT is listed under different symbols on different chains, such as `USDT0` on Arbitrum and `BUSDT` on BNB Smart Chain. Each token's `destinationAddress` is the contract the recipient receives.
+
+## 2. Create the Deposit Address
+
+Activation returns the address and starts monitoring it on the source chains you pass. Those chains must also be enabled in your policy's [source networks](./forwarder-policies.mdx#general-rules).
+
+```js title="deposits.mjs"
+export async function createDepositAddress(recipient) {
+  return rpc(
+    "account_activateForwardingAddress",
+    {
+      recipient, // the user's address on the destination chain
+      custodialWithdrawer: process.env.RECOVERY_WALLET, // your company's secure wallet
+      destinationChainId: DESTINATION_CHAIN_ID,
+      sourceChainIds: SOURCE_CHAIN_IDS,
+    },
+    { Authorization: `Bearer ${process.env.CANDIDE_POLICY_TOKEN}` },
+  ); // { address, active, expiresAt }
+}
+```
+
+The same inputs always give the same address, so calling this again renews the address instead of creating a new one. Call it each time you show the address, because [monitoring expires](./integration-guide.mdx#keeping-addresses-alive).
+
+Choose `custodialWithdrawer` before you go live. It is part of what the address is derived from, and it is the [fallback for stuck funds](./integration-guide.mdx#the-custodialwithdrawer-role).
+
+## 3. Show the Minimum
+
+Each bridge has its own minimum. The lowest one is the smallest deposit that can be forwarded:
+
+```js title="deposits.mjs"
+export async function getMinimum(sourceChainId, token) {
+  const { bridges } = await rpc("forwarding_getMinimumAmount", {
+    sourceChainId,
+    destinationChainId: DESTINATION_CHAIN_ID,
+    token,
+  });
+  const amounts = Object.values(bridges).map(({ minAmount }) => BigInt(minAmount));
+  if (amounts.length === 0) return null; // no bridge available right now
+  return amounts.reduce((a, b) => (a < b ? a : b)); // smallest unit of the source token
+}
+```
+
+Deposits below the minimum are held at the address and add up until they reach it.
+
+Show the token, the network, and the minimum next to the address. Tokens that are not on the route [need manual recovery](./integration-guide.mdx#gotchas).
+
+## 4. Track the Deposit
+
+There is no webhook, so poll by recipient and keep the forwards that belong to this address:
+
+```js title="deposits.mjs"
+export async function getDeposits(recipient, depositAddress) {
+  // Newest first, 100 per page. Pass nextCursor as cursor for older ones.
+  const { forwards } = await rpc("forwarding_getForwardsByRecipient", {
+    recipient,
+    destinationChainId: DESTINATION_CHAIN_ID,
+  });
+  return forwards.filter(
+    ({ proxyAddress }) => proxyAddress?.toLowerCase() === depositAddress.toLowerCase(),
+  );
+}
+```
+
+Each forward has a `status` of `pending`, `delivered`, `failed`, or `unknown`. Treat `unknown` as "retry", not as a failure.
+
+:::caution USDC over CCTP stays `pending`
+Forwards with `route: "cctp"` never report `delivered`, because the status only confirms that the message was signed. Confirm these by checking the recipient's token balance on the destination chain.
+:::
+
+## Fees
+
+By default a policy [sponsors the forwarding fee](./forwarder-policies.mdx#general-rules), so the user receives the full deposit. Deposits are held when the policy's balance or limits cannot cover the fee, so fund the policy first. With sponsorship off, the fee comes out of the deposit, and [`forwarding_estimateOutput`](./api-reference.mdx#forwarding_estimateoutput) returns what the recipient will get.
+
+## Next Steps
+
+- [Cross-chain deposits without connecting a wallet](./deposits-without-connecting-a-wallet.mdx): what the deposit screen has to handle.
+- [Integration Guide](./integration-guide.mdx): renewal, several addresses per user, and recovery.
+- [API Reference](./api-reference.mdx): every method, field, and error code.
