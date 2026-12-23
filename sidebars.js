@@ -36,6 +36,11 @@ const sidebars = {
           label: "Supported Chains and Tokens"
         },
         {
+          type: "doc",
+          id: "forwarding-address/forwarder-policies",
+          label: "Forwarder Policies"
+        },
+        {
           type: "category",
           label: "Guides",
           collapsed: true,
@@ -56,11 +61,6 @@ const sidebars = {
               label: "Integration Guide"
             },
           ],
-        },
-        {
-          type: "doc",
-          id: "forwarding-address/forwarder-policies",
-          label: "Forwarder Policies"
         },
         {
           type: "doc",
