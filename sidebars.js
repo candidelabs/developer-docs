@@ -37,6 +37,16 @@ const sidebars = {
         },
         {
           type: "doc",
+          id: "forwarding-address/accept-usdt-usdc-deposits",
+          label: "Accept USDT and USDC"
+        },
+        {
+          type: "doc",
+          id: "forwarding-address/deposits-without-connecting-a-wallet",
+          label: "Deposits Without a Wallet Connection"
+        },
+        {
+          type: "doc",
           id: "forwarding-address/integration-guide",
           label: "Integration Guide"
         },
