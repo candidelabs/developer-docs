@@ -33,7 +33,7 @@ A connected wallet tells your app which network the user is on and which transac
 1. **Token and network.** The user picks the token they hold and the network they will send on. Show the token's contract address, since the same symbol can refer to different contracts.
 2. **Minimum.** It depends on the token and both chains, so request it once those are chosen.
 3. **Address.** Activate it, then show it with a QR code and a copy button. The address is the same for every supported source chain.
-4. **Status.** Show a deposit once it appears as `pending`, then update it when it is delivered. USDC sent over CCTP [stays `pending`](./accept-usdt-usdc-deposits.mdx#4-track-the-deposit), so confirm it from the destination balance.
+4. **Status.** Show a deposit once it appears as `pending`, then update it when it is delivered. USDC sent over CCTP [stays `pending`](./api-reference.mdx#the-forward-object), so confirm it from the destination balance.
 
 If the destination is Tron, tell users not to send to the address on Tron itself. [Tron is a destination only](./api-reference.mdx#tron-destinations).
 
