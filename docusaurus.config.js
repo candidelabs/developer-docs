@@ -133,7 +133,7 @@ const config = {
     [
       '@signalwire/docusaurus-plugin-llms-txt',
       {
-        siteTitle: 'Candide Account Abstraction',
+        siteTitle: 'Candide',
         siteDescription: 'Developer tools for smart accounts, gas sponsorship, and cross-chain deposits on Ethereum and EVM chains',
         content: {
           enableLlmsFullTxt: true,  // Generate llms-full.txt with full page content
