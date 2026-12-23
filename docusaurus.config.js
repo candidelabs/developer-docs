@@ -134,7 +134,7 @@ const config = {
       '@signalwire/docusaurus-plugin-llms-txt',
       {
         siteTitle: 'Candide Account Abstraction',
-        siteDescription: 'Candide Ethereum Account Abstraction developer tools for building smart accounts',
+        siteDescription: 'Developer tools for smart accounts, gas sponsorship, and cross-chain deposits on Ethereum and EVM chains',
         content: {
           enableLlmsFullTxt: true,  // Generate llms-full.txt with full page content
           relativePaths: false,  // Use absolute URLs instead of relative paths
