@@ -113,10 +113,6 @@ export async function getDeposits(recipient, depositAddress) {
 
 Each forward has a `status` of `pending`, `delivered`, `failed`, or `unknown`. Treat `unknown` as "retry", not as a failure.
 
-:::caution USDC over CCTP stays `pending`
-Forwards with `route: "cctp"` never report `delivered`, because the status only confirms that the message was signed. Confirm these by checking the recipient's token balance on the destination chain.
-:::
-
 ## Fees
 
 By default a policy [sponsors the forwarding fee](./forwarder-policies.mdx#general-rules), so the user receives the full deposit. Deposits are held when the policy's balance or limits cannot cover the fee, so fund the policy first. With sponsorship off, the fee comes out of the deposit, and [`forwarding_estimateOutput`](./api-reference.mdx#forwarding_estimateoutput) returns what the recipient will get.
