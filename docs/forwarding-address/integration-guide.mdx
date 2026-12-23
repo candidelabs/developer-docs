@@ -103,7 +103,7 @@ If funds are stuck, use the [recovery frontend](https://forwarding-address.candi
 
 ## Gotchas
 
-- Deposits below the per-bridge minimum are not forwarded. Query [`forwarding_getMinimumAmount`](./api-reference.mdx#forwarding_getminimumamount) for the route and token to validate user input, and display the minimum clearly in your UI.
+- A deposit below every available bridge's minimum is held at the address, and deposits add up until they reach the minimum. Query [`forwarding_getMinimumAmount`](./api-reference.mdx#forwarding_getminimumamount) for the route and token to validate user input, and display the minimum clearly in your UI.
 - Only tokens listed in the route's `tokens` array are forwarded. Unsupported tokens sent to the address require manual recovery.
 - The forwarding address accepts deposits on any supported chain, including the destination chain. A deposit on the destination chain is forwarded to the recipient as a same-chain transfer. A [Tron destination](./api-reference.mdx#tron-destinations) is the exception: Tron is a destination only, so do not send to the forwarding address on Tron. Do not send on unsupported chains. Check `forwarding_getRoutes` for the full list of supported chains per route.
 - The output token on the destination chain may have different decimals than the input token. Use the token's `decimals` from [`forwarding_getRoutes`](./api-reference.mdx#forwarding_getroutes) when formatting amounts.
