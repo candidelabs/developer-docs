@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {"source": "/account-abstraction/research/multichain-deposit-address", "destination": "/forwarding-address/overview/", "statusCode": 301},
+    {"source": "/account-abstraction/research/multichain-deposit-address/", "destination": "/forwarding-address/overview/", "statusCode": 301},
+    {"source": "/account-abstraction/research/multichain-deposit-address.md", "destination": "/forwarding-address/overview.md", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-api", "destination": "/forwarding-address/api-reference/", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-api/", "destination": "/forwarding-address/api-reference/", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-api.md", "destination": "/forwarding-address/api-reference.md", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-guide", "destination": "/forwarding-address/integration-guide/", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-guide/", "destination": "/forwarding-address/integration-guide/", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-guide.md", "destination": "/forwarding-address/integration-guide.md", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-agent-skill", "destination": "/forwarding-address/overview/#start-integrating", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-agent-skill/", "destination": "/forwarding-address/overview/#start-integrating", "statusCode": 301},
+    {"source": "/account-abstraction/research/forwarding-address-agent-skill.md", "destination": "/forwarding-address/overview.md", "statusCode": 301}
+  ]
+}
