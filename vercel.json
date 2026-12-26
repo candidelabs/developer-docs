@@ -13,6 +13,15 @@
     {"source": "/account-abstraction/research/forwarding-address-agent-skill", "destination": "/forwarding-address/overview/#start-integrating", "statusCode": 301},
     {"source": "/account-abstraction/research/forwarding-address-agent-skill/", "destination": "/forwarding-address/overview/#start-integrating", "statusCode": 301},
     {"source": "/account-abstraction/research/forwarding-address-agent-skill.md", "destination": "/forwarding-address/overview.md", "statusCode": 301},
-    {"source": "/forwarding-address-agent-skill.md", "destination": "/forwarding-address/overview.md", "statusCode": 301}
+    {"source": "/forwarding-address-agent-skill.md", "destination": "/forwarding-address/overview.md", "statusCode": 301},
+    {"source": "/wallet/paymaster/introduction", "destination": "/instagas/overview/", "statusCode": 301},
+    {"source": "/wallet/paymaster/introduction/", "destination": "/instagas/overview/", "statusCode": 301},
+    {"source": "/wallet/paymaster/introduction.md", "destination": "/instagas/overview.md", "statusCode": 301},
+    {"source": "/wallet/bundler/introduction", "destination": "/wallet/bundler/rpc-methods/", "statusCode": 301},
+    {"source": "/wallet/bundler/introduction/", "destination": "/wallet/bundler/rpc-methods/", "statusCode": 301},
+    {"source": "/wallet/bundler/introduction.md", "destination": "/wallet/bundler/rpc-methods.md", "statusCode": 301},
+    {"source": "/dapps/guides/sponsor-gas", "destination": "/wallet/guides/send-gasless-tx/", "statusCode": 301},
+    {"source": "/dapps/guides/sponsor-gas/", "destination": "/wallet/guides/send-gasless-tx/", "statusCode": 301},
+    {"source": "/dapps/guides/sponsor-gas.md", "destination": "/wallet/guides/send-gasless-tx.md", "statusCode": 301}
   ]
 }

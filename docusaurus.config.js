@@ -135,6 +135,16 @@ const config = {
       {
         siteTitle: 'Candide',
         siteDescription: 'Developer tools for smart accounts, gas sponsorship, and cross-chain deposits on Ethereum and EVM chains',
+        optionalLinks: [
+          { title: 'AbstractionKit: product page', url: 'https://www.candide.dev/sdk', description: 'TypeScript SDK for smart accounts' },
+          { title: 'InstaGas: product page', url: 'https://www.candide.dev/instagas', description: 'Gas sponsorship and stablecoin gas payments' },
+          { title: 'Voltaire Bundler: product page', url: 'https://www.candide.dev/bundler', description: 'ERC-4337 and EIP-7702 bundler' },
+          { title: 'Forwarding Address: product page', url: 'https://www.candide.dev/forwarding-address', description: 'One deposit address per user for cross-chain deposits' },
+          { title: 'Safe Account Recovery: product page', url: 'https://www.candide.dev/safe-account-recovery', description: 'Account recovery with guardians, email, and SMS' },
+          { title: 'Smart Wallets: product page', url: 'https://www.candide.dev/wallet', description: 'Smart wallet infrastructure' },
+          { title: 'Pricing', url: 'https://www.candide.dev/pricing', description: 'Plans, prices, and allowances' },
+          { title: 'Candide website: llms.txt', url: 'https://www.candide.dev/llms.txt', description: 'Company, products, and customers' },
+        ],
         content: {
           enableLlmsFullTxt: true,  // Generate llms-full.txt with full page content
           relativePaths: false,  // Use absolute URLs instead of relative paths
@@ -277,8 +287,8 @@ const config = {
             label: 'Company',
             position: 'right',
             items: [
-              { to: 'https://candide.dev/pricing', label: 'Pricing↗' },
-              { to: 'https://candide.dev/blog', label: 'Blog↗' },
+              { to: 'https://www.candide.dev/pricing', label: 'Pricing↗' },
+              { to: 'https://www.candide.dev/blog', label: 'Blog↗' },
               { to: 'https://t.me/heymarcopolo', label: 'Contact Us↗' },
             ],
           },
@@ -303,6 +313,18 @@ const config = {
       },
       footer: {
         links: [
+          {
+            title: 'Products',
+            items: [
+              { label: 'AbstractionKit', href: 'https://www.candide.dev/sdk' },
+              { label: 'InstaGas', href: 'https://www.candide.dev/instagas' },
+              { label: 'Voltaire Bundler', href: 'https://www.candide.dev/bundler' },
+              { label: 'Forwarding Address', href: 'https://www.candide.dev/forwarding-address' },
+              { label: 'Safe Account Recovery', href: 'https://www.candide.dev/safe-account-recovery' },
+              { label: 'Smart Wallets', href: 'https://www.candide.dev/wallet' },
+              { label: 'Pricing', href: 'https://www.candide.dev/pricing' },
+            ],
+          },
           {
             "title": "Open Source",
             "items": [
