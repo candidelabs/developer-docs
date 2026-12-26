@@ -348,7 +348,7 @@ export const amoyList = [
     logo: "/img/tokens/ctt-logo.png",
     address: "0xE0BD422189D77cD1AC77C520B363a7FA649FFdf1",
     blockExplorer: "https://amoy.polygonscan.com/token/",
-    website: "https://candide.dev/",
+    website: "https://www.candide.dev/",
   },
 ];
 export const arbitrumSepoliaList = [
@@ -357,7 +357,7 @@ export const arbitrumSepoliaList = [
     logo: "/img/tokens/ctt-logo.png",
     address: "0xE0BD422189D77cD1AC77C520B363a7FA649FFdf1",
     blockExplorer: "https://sepolia.arbiscan.io/token/",
-    website: "https://candide.dev/",
+    website: "https://www.candide.dev/",
   },
 ];
 export const baseSepoliaList = [
@@ -366,7 +366,7 @@ export const baseSepoliaList = [
     logo: "/img/tokens/ctt-logo.png",
     address: "0xE0BD422189D77cD1AC77C520B363a7FA649FFdf1",
     blockExplorer: "https://sepolia.basescan.org/token/",
-    website: "https://candide.dev/",
+    website: "https://www.candide.dev/",
   },
 ];
 export const sepoliaList = [
@@ -375,7 +375,7 @@ export const sepoliaList = [
     logo: "/img/tokens/ctt-logo.png",
     address: "0xFa5854FBf9964330d761961F46565AB7326e5a3b",
     blockExplorer: "https://sepolia.etherscan.io/token/",
-    website: "https://candide.dev/",
+    website: "https://www.candide.dev/",
   },
   {
     token: "USD₮",
@@ -401,6 +401,6 @@ export const optimismSepoliaList = [
     logo: "/img/tokens/ctt-logo.png",
     address: "0xE0BD422189D77cD1AC77C520B363a7FA649FFdf1",
     blockExplorer: "https://sepolia-optimism.etherscan.io/token/",
-    website: "https://candide.dev/",
+    website: "https://www.candide.dev/",
   },
 ];

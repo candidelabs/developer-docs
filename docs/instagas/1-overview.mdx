@@ -9,6 +9,8 @@ image: /img/posters/paymaster-meta.png
 
 A gas policy is a set of rules that Candide's paymaster checks against each UserOperation. When an operation matches, the paymaster sponsors it, and the gas is paid from the funds held by the policy. Policies are created in the [Dashboard](https://dashboard.candide.dev) or with the [Platform API](/platform/overview).
 
+For a product overview, see [InstaGas on candide.dev](https://www.candide.dev/instagas).
+
 ## Who is This For?
 
 Wallets, stablecoin apps and payment apps use a private policy to pay for their own users' transactions. Most policies are private. The wallet's backend sends the policy ID with each sponsorship request, and the paymaster checks only that policy. [Sponsor Your Users' Gas](/wallet/guides/send-gasless-tx/) has the code.
