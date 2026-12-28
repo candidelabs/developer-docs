@@ -26,7 +26,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUILD = path.join(ROOT, 'build');
 const ASSETS = path.join(ROOT, 'scripts/share-cards');
 const DEFAULT_CARD = path.join(ROOT, 'static/img/posters/candide-meta.jpg');
-const DEFAULT_TITLE = 'Docs for wallets, payments and deposits.';
+const DEFAULT_TITLE = 'Developer docs';
 const SITE = 'https://docs.candide.dev';
 const OUT = 'img/share';
 
