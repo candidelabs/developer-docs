@@ -110,7 +110,7 @@ console.log(key);
 </Tabs>
 
 #### Source code
-[createSecp256k1Key](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L846)
+[createSecp256k1Key](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L846)
 
 ### createWebAuthnP256Key
 
@@ -146,7 +146,7 @@ console.log("Key hash:", keyHash);
 </Tabs>
 
 #### Source code
-[createWebAuthnP256Key](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L859)
+[createWebAuthnP256Key](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L859)
 
 ### createP256Key
 
@@ -181,7 +181,7 @@ console.log("Key hash:", keyHash);
 </Tabs>
 
 #### Source code
-[createP256Key](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L872)
+[createP256Key](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L872)
 
 ### getKeyHash
 
@@ -215,7 +215,7 @@ console.log("Key hash:", keyHash);
 </Tabs>
 
 #### Source code
-[getKeyHash](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L886)
+[getKeyHash](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L886)
 
 ### createRegisterKeyMetaTransactions
 
@@ -261,7 +261,7 @@ const userOperation = await smartAccount.createUserOperation(
 </Tabs>
 
 #### Source code
-[createRegisterKeyMetaTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L947)
+[createRegisterKeyMetaTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L947)
 
 ### createRevokeKeyMetaTransaction
 
@@ -297,7 +297,7 @@ const userOperation = await smartAccount.createUserOperation(
 </Tabs>
 
 #### Source code
-[createRevokeKeyMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L987)
+[createRevokeKeyMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L987)
 
 ### createUpdateKeySettingsMetaTransaction
 
@@ -341,7 +341,7 @@ const userOperation = await smartAccount.createUserOperation(
 </Tabs>
 
 #### Source code
-[createUpdateKeySettingsMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L1175)
+[createUpdateKeySettingsMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L1175)
 
 ### packKeySettings
 
@@ -379,7 +379,7 @@ console.log("Packed settings:", packed);
 </Tabs>
 
 #### Source code
-[packKeySettings](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L899)
+[packKeySettings](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L899)
 
 ### unpackKeySettings
 
@@ -414,7 +414,7 @@ console.log("Hook:", settings.hook);
 </Tabs>
 
 #### Source code
-[unpackKeySettings](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L923)
+[unpackKeySettings](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L923)
 
 ## Key Read Methods
 
@@ -448,7 +448,7 @@ console.log("Key registered:", isRegistered);
 </Tabs>
 
 #### Source code
-[isKeyRegistered](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L1246)
+[isKeyRegistered](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L1246)
 
 ### getKeySettings
 
@@ -484,7 +484,7 @@ console.log("Hook:", settings.hook);
 </Tabs>
 
 #### Source code
-[getKeySettings](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L1275)
+[getKeySettings](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L1275)
 
 ### getKey
 
@@ -519,7 +519,7 @@ console.log("Public key:", key.publicKey);
 </Tabs>
 
 #### Source code
-[getKey](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L1305)
+[getKey](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L1305)
 
 ### getKeys
 
@@ -555,7 +555,7 @@ for (const key of keys) {
 </Tabs>
 
 #### Source code
-[getKeys](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L1352)
+[getKeys](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L1352)
 
 ## Passkey Signing Methods
 
@@ -603,7 +603,7 @@ userOperation.signature = smartAccount.formatWebAuthnSignature(
 </Tabs>
 
 #### Source code
-[formatWebAuthnSignature](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L792)
+[formatWebAuthnSignature](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L792)
 
 ### createDummyWebAuthnSignature
 
@@ -641,4 +641,4 @@ const userOperation = await smartAccount.createUserOperation(
 </Tabs>
 
 #### Source code
-[createDummyWebAuthnSignature](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Calibur/Calibur7702Account.ts#L135)
+[createDummyWebAuthnSignature](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Calibur/Calibur7702Account.ts#L135)

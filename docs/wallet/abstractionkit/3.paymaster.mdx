@@ -62,7 +62,7 @@ For Candide, pass the same [v4 endpoint](/wallet/paymaster/rpc-methods/#evm-endp
 | getPaymasterData | `getPaymasterData(userOperation, entrypoint, chainIdHex, context?)` | `Promise<Erc7677PaymasterFields>` |
 
 - **Sponsor gas:** pass `{ sponsorshipPolicyId }` as `context`.
-- **ERC-20 gas:** pass `{ token }` as `context`. Set `overrides.approveAmount` to cap the token allowance.
+- **ERC-20 gas:** pass `{ token }` as `context`. Set `overrides.approveAmount` or `overrides.approveAmountPercentageMultiplier` to choose the token allowance.
 - `getPaymasterStubData` and `getPaymasterData` are the raw ERC-7677 calls. `createPaymasterUserOperation` makes both for you.
 
 ## Which Paymaster Client to Use
@@ -113,7 +113,7 @@ userOperation = sponsoredOp;
 
 #### ERC-20 token sponsorship
 
-Passing `{ token }` in the context triggers the ERC-20 gas flow automatically. For Candide and Pimlico the exchange rate is fetched for you; for unknown providers, supply `exchangeRate` in the context. `tokenQuote` surfaces the exchange rate, token cost, approval spender (`paymaster`), and `approveAmount` applied to the UserOperation so you can display the charge to the user without a second round trip. `tokenCost` leaves out the paymaster's post-operation overhead and markup, so it is an estimate. For supported deployments, [`decodeTokenQuote`](#decodetokenquote) returns the maximum charge.
+Passing `{ token }` in the context triggers the ERC-20 gas flow automatically. For Candide and Pimlico the exchange rate is fetched for you; for unknown providers, supply `exchangeRate` in the context. `tokenQuote` surfaces the exchange rate, token cost, approval spender (`paymaster`), and `approveAmount` applied to the UserOperation so you can display the charge to the user without a second round trip. `tokenCost` leaves out the paymaster's post-operation overhead and markup, so it is an estimate. [`decodeTokenQuote`](#decodetokenquote) returns the maximum charge.
 
 Pass `paymasterAddress` in the context to pin the paymaster you expect. If the detected provider quotes a different paymaster, the flow throws a `PAYMASTER_ERROR` before building any approval. The flow also throws a `PAYMASTER_ERROR` if the final `pm_getPaymasterData` response is missing a paymaster or names a different one than the approval spender.
 
@@ -144,7 +144,7 @@ userOperation = tokenOp2;
 
 The prepended `approve` grants twice the quoted token cost by default. Candide Paymaster v4 rejects unlimited approvals and caps the remaining allowance after it collects the fee. Keep the default unless you need a specific spending limit.
 
-To choose the allowance, pass `approveAmount` (a `bigint` in the token's smallest unit) in the fifth argument, `overrides`. The flow throws a `PAYMASTER_ERROR` if it is below the quoted token cost. It is ignored when no approval is built, such as for sponsored operations.
+To choose the allowance, pass `approveAmount` (a `bigint` in the token's smallest unit) in the fifth argument, `overrides`. The flow throws a `PAYMASTER_ERROR` if it is below the quoted token cost. To size the allowance from the quote instead, pass `approveAmountPercentageMultiplier`, a percent added on top of the token cost: `20` approves the cost plus 20%, and `0` approves exactly the cost. Pass only one of the two. Both are ignored when no approval is built, such as for sponsored operations.
 
 ```ts title="example.ts"
 const { userOperation: cappedOp, tokenQuote: cappedQuote } = await paymaster.createPaymasterUserOperation(
@@ -155,6 +155,8 @@ const { userOperation: cappedOp, tokenQuote: cappedQuote } = await paymaster.cre
   { approveAmount: userApprovedAmount }, // in the token's smallest unit
 );
 ```
+
+The paymaster's final response can raise the gas limits, and the token cost with them. If the approval no longer covers the cost, the flow throws a `PAYMASTER_ERROR` with `approveAmount`, `tokenCost` and `quotedTokenCost` in the error's `context`. Use a larger allowance in that case.
 
 #### Context
 
@@ -168,7 +170,7 @@ Reads the token payment a finished UserOperation commits to from the paymaster d
 
 `decodeTokenQuote` is a static method on both `CandidePaymaster` and `Erc7677Paymaster`. It identifies the deployment by the paymaster address on the UserOperation and needs no paymaster URL.
 
-**Paymaster v4 compatibility.** The [built-in address list in AbstractionKit v2.1.0](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/paymaster/decodeTokenQuote.ts#L65-L73) covers Candide's previous deployments. Calling `decodeTokenQuote` with a v4 address in that version throws `PAYMASTER_ERROR`. If you use this helper, check that your SDK supports the v4 deployment. Changing the endpoint alone does not update the decoder.
+`decodeTokenQuote` recognizes [Candide Paymaster v4](/wallet/technical-reference/deployments/#candide-paymaster-v4) on EntryPoint v0.6 to v0.9 and Pimlico's token paymasters on v0.6 to v0.8. For a custom deployment that keeps one of these data layouts, pass its address in `overrides.paymasterAddresses`.
 
 - Returns `null` when the UserOperation has no paymaster or is sponsored (no token payment).
 - Throws a `PAYMASTER_ERROR` if the paymaster is not a known deployment, and `BAD_DATA` if the paymaster data cannot be read.
@@ -206,10 +208,10 @@ if (quote !== null) {
 </Tabs>
 
 #### Source code
-[CandidePaymaster.decodeTokenQuote](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/paymaster/CandidePaymaster.ts#L131) | [Erc7677Paymaster.decodeTokenQuote](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/paymaster/Erc7677Paymaster.ts#L346) | [DecodedTokenQuote](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/paymaster/decodeTokenQuote.ts#L25)
+[CandidePaymaster.decodeTokenQuote](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/paymaster/CandidePaymaster.ts#L132) | [Erc7677Paymaster.decodeTokenQuote](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/paymaster/Erc7677Paymaster.ts#L347) | [DecodedTokenQuote](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/paymaster/decodeTokenQuote.ts#L20)
 
 ### Source code
-[Erc7677Paymaster](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/paymaster/Erc7677Paymaster.ts#L228) | [createPaymasterUserOperation](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/paymaster/Erc7677Paymaster.ts#L480)
+[Erc7677Paymaster](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/paymaster/Erc7677Paymaster.ts#L229) | [createPaymasterUserOperation](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/paymaster/Erc7677Paymaster.ts#L485)
 
 ## Error Handling
 

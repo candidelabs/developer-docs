@@ -132,7 +132,7 @@ A few differences to be aware of when migrating:
   });
   ```
 
-  See the [migration e2e test](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/test/integration/e2e/migrate-safe-v07-to-v09/migrate.test.js#L116).
+  See the [migration e2e test](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/test/integration/e2e/migrate-safe-v07-to-v09/migrate.test.js#L116).
 - **The UserOperation type is `UserOperationV9`.** It adds a nullable `eip7702Auth` field to the v0.7 shape; every other field, including the gas fields and the paymaster and factory fields, is unchanged.
 - **Signatures always use the multichain encoding.** `isMultiChainSignature` is set for you, including on single-chain UserOperations: the single-op path signs the leaf SafeOp hash directly rather than a Merkle root. This is handled inside AbstractionKit; you only need it when [formatting a signature yourself](/wallet/abstractionkit/safe-unified-account#manual-eip-712-signing-for-a-single-useroperation).
 - **Your bundler and paymaster must serve EntryPoint v0.9.** Check that the v0.9 EntryPoint and the Safe multichain signature module are deployed on your target chains before predicting addresses for them.

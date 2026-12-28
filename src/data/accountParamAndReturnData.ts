@@ -1879,11 +1879,17 @@ export const userOperationToSignType = [
     type: "bigint",
     description: "Timestamp the signature will be valid until",
   },
+  {
+    key: "options?",
+    type: "{ validAfter?: bigint; validUntil?: bigint }",
+    description:
+      "Validity window. Each field set here takes precedence over the top-level one",
+  },
 ];
 
 // UserOperationToSignWithOverrides: only accepted by formatSignaturesToUseroperationsSignatures
 export const userOperationToSignWithOverridesType = [
-  ...userOperationToSignType,
+  ...userOperationToSignType.filter((item) => item.key !== "options?"),
   {
     key: "options?",
     type: "SafeSignatureOptions",
