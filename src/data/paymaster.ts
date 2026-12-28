@@ -511,7 +511,7 @@ export const tokenQuoteType = [
     key: "tokenCost",
     type: "bigint",
     description:
-      "Estimated gas cost at exchangeRate, in the token's smallest unit. The final charge can be higher because this estimate excludes post-operation overhead and markup. For deployments supported by your SDK, decodeTokenQuote returns maxTokenCost.",
+      "Estimated gas cost at exchangeRate, in the token's smallest unit. The final charge can be higher because this estimate excludes post-operation overhead and markup. decodeTokenQuote returns the maximum charge as maxTokenCost.",
   },
   {
     key: "paymaster",
@@ -523,7 +523,7 @@ export const tokenQuoteType = [
     key: "approveAmount",
     type: "bigint",
     description:
-      "Allowance granted to paymaster by the prepended approve, in the token's smallest unit (tokenCost with a safety multiplier applied)",
+      "Allowance granted to paymaster by the prepended approve, in the token's smallest unit (twice tokenCost by default, or as set by the approveAmount or approveAmountPercentageMultiplier override)",
   },
 ];
 
@@ -576,7 +576,7 @@ export const decodeTokenQuoteParam = [
     type: [
       {
         key: "paymasterAddresses",
-        type: "Record<string, { provider: \"candide\" | \"pimlico\"; hasTrustedBundlersFlag?: boolean }>?",
+        type: "Record<string, { provider: \"candide\" | \"pimlico\" }>?",
         description:
           "Additional paymaster deployments to accept, keyed by address, for custom deployments that keep a known layout",
       },
@@ -698,7 +698,13 @@ export const createPaymasterUserOperationOverridesType = [
     key: "approveAmount",
     type: "bigint?",
     description:
-      "Token paymaster flows only: the allowance the prepended approve grants, in the token's smallest unit. Replaces the default of twice the quoted tokenCost and is reported back as tokenQuote.approveAmount. Throws PAYMASTER_ERROR if below the quoted tokenCost. Ignored where no approval is built.",
+      "Token paymaster flows only: the allowance the prepended approve grants, in the token's smallest unit. Replaces the default of twice the quoted tokenCost and is reported back as tokenQuote.approveAmount. Throws PAYMASTER_ERROR if below the quoted tokenCost, or if the paymaster's final response raises the cost above it. Ignored where no approval is built.",
+  },
+  {
+    key: "approveAmountPercentageMultiplier",
+    type: "number?",
+    description:
+      "Token paymaster flows only: sets the prepended approval as a percent added on top of the quoted tokenCost. 20 approves tokenCost plus 20%, 0 approves exactly tokenCost, and the default is the same as 100. Must be non-negative; fractions keep two decimals. Throws PAYMASTER_ERROR when combined with approveAmount, or if the paymaster's final response raises the cost above the approval. Ignored where no approval is built.",
   },
   {
     key: "callGasLimit",

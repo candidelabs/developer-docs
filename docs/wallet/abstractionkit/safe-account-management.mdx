@@ -100,7 +100,7 @@ const account = (await SafeAccount.isDeployed(accountAddress, nodeRpcUrl))
 
 #### Source code
 
-[isDeployed](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L281)
+[isDeployed](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L281)
 
 ### createAccountAddress
 
@@ -154,10 +154,10 @@ Each class derives the address from its own default Safe 4337 module, module set
 
 #### Source code
 
-- SafeMultiChainSigAccountV1: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeMultiChainSigAccount.ts#L171)
-- SafeMultiChainSigAccountV2: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeMultiChainSigAccountV2.ts#L108)
-- SafeAccountV0_3_0: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_3_0.ts#L74)
-- SafeAccountV0_2_0: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_2_0.ts#L73)
+- SafeMultiChainSigAccountV1: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeMultiChainSigAccount.ts#L185)
+- SafeMultiChainSigAccountV2: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeMultiChainSigAccountV2.ts#L108)
+- SafeAccountV0_3_0: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_3_0.ts#L74)
+- SafeAccountV0_2_0: [createAccountAddress](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_2_0.ts#L73)
 
 ### createInitializerCallData
 
@@ -213,9 +213,9 @@ initializeCallData: 0xb63e800d00000000000000000000000000000000000000000000000000
 
 #### Source code
 
-- SafeMultiChainSigAccountV1 / V2: [createInitializerCallData](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeMultiChainSigAccount.ts#L372)
-- SafeAccountV0_3_0: [createInitializerCallData](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_3_0.ts#L241)
-- SafeAccountV0_2_0: [createInitializerCallData](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_2_0.ts#L284)
+- SafeMultiChainSigAccountV1 / V2: [createInitializerCallData](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeMultiChainSigAccount.ts#L386)
+- SafeAccountV0_3_0: [createInitializerCallData](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_3_0.ts#L241)
+- SafeAccountV0_2_0: [createInitializerCallData](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_2_0.ts#L284)
 
 ### getSafeVersion
 
@@ -244,7 +244,7 @@ const version = await smartAccount.getSafeVersion(nodeRpcUrl);
 
 #### Source code
 
-[getSafeVersion](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L3072)
+[getSafeVersion](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L3080)
 
 ### getFallbackHandler
 
@@ -273,7 +273,7 @@ const fallbackHandler = await smartAccount.getFallbackHandler(nodeRpcUrl);
 
 #### Source code
 
-[getFallbackHandler](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L3041)
+[getFallbackHandler](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L3049)
 
 ## Modules
 
@@ -292,7 +292,7 @@ Checks if a specified module is enabled for a given Safe account. This function 
 
 #### Source code
 
-[isModuleEnabled](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L3013)
+[isModuleEnabled](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L3021)
 
 ### createDisableModuleMetaTransaction
 
@@ -309,7 +309,7 @@ Creates a meta-transaction to disable a module from the Safe account. The functi
 
 #### Source code
 
-[createDisableModuleMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L3301)
+[createDisableModuleMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L3309)
 
 ## Owners
 
@@ -369,7 +369,7 @@ const userOperation = await smartAccount.createUserOperation(
 
 #### Source code
 
-[createAddOwnerWithThresholdMetaTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L2679)
+[createAddOwnerWithThresholdMetaTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L2687)
 
 ### createStandardAddOwnerWithThresholdMetaTransaction
 
@@ -392,7 +392,7 @@ const addOwnerMetaTransaction =
 
 #### Source code
 
-[createStandardAddOwnerWithThresholdMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L2735)
+[createStandardAddOwnerWithThresholdMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L2743)
 
 ### createSwapOwnerMetaTransactions
 
@@ -409,7 +409,7 @@ Creates a meta-transaction to swap an owner in the Safe account. If a new owner 
 
 #### Source code
 
-[createSwapOwnerMetaTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L2541)
+[createSwapOwnerMetaTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L2549)
 
 ### createRemoveOwnerMetaTransaction
 
@@ -426,7 +426,7 @@ Creates a meta-transaction to remove an owner from the Safe account, fetching th
 
 #### Source code
 
-[createRemoveOwnerMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L2626)
+[createRemoveOwnerMetaTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L2634)
 
 ### verifyWebAuthnSignatureForMessageHash
 
@@ -445,5 +445,5 @@ On the Safe Unified Account classes, the default verifier addresses come from th
 
 #### Source code
 
-- SafeMultiChainSigAccountV1 / V2: [verifyWebAuthnSignatureForMessageHash](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeMultiChainSigAccount.ts#L1228)
-- SafeAccountV0_3_0 and SafeAccountV0_2_0: [verifyWebAuthnSignatureForMessageHash](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L3162)
+- SafeMultiChainSigAccountV1 / V2: [verifyWebAuthnSignatureForMessageHash](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeMultiChainSigAccount.ts#L1226)
+- SafeAccountV0_3_0 and SafeAccountV0_2_0: [verifyWebAuthnSignatureForMessageHash](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L3170)

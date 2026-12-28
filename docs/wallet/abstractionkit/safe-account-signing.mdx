@@ -153,7 +153,7 @@ const receipt = await response.included();
 ```
 
 #### Source code
-[sendUserOperation](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L1100)
+[sendUserOperation](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L1107)
 
 ### signUserOperationWithSigners
 
@@ -200,9 +200,9 @@ On `SafeAccountV0_2_0` (EntryPoint v0.6), `userOperation` is a `UserOperationV6`
 
 #### Source code
 
-- SafeMultiChainSigAccountV1 / V2: [signUserOperationWithSigners](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeMultiChainSigAccount.ts#L725)
-- SafeAccountV0_3_0: [signUserOperationWithSigners](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_3_0.ts#L428)
-- SafeAccountV0_2_0: [signUserOperationWithSigners](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_2_0.ts#L507)
+- SafeMultiChainSigAccountV1 / V2: [signUserOperationWithSigners](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeMultiChainSigAccount.ts#L739)
+- SafeAccountV0_3_0: [signUserOperationWithSigners](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_3_0.ts#L428)
+- SafeAccountV0_2_0: [signUserOperationWithSigners](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_2_0.ts#L507)
 
 ### createAccountCallDataSingleTransaction
 
@@ -255,7 +255,7 @@ callData: 0x541d63c80000000000000000000000001a02592a3484c2077d2e5d24482497f85e19
 
 #### Source code
 
-[createAccountCallDataSingleTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L298)
+[createAccountCallDataSingleTransaction](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L298)
 
 ### createAccountCallDataBatchTransactions
 
@@ -320,7 +320,7 @@ callData: 0x541d63c800000000000000000000000038869bf66a61cf6bdb996a6ae40d5853fd43
 
 #### Source code
 
-[createAccountCallDataBatchTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L333)
+[createAccountCallDataBatchTransactions](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L333)
 
 ### getUserOperationEip712Hash
 
@@ -367,9 +367,9 @@ On `SafeAccountV0_2_0` (EntryPoint v0.6), `userOperation` is a `UserOperationV6`
 
 #### Source code
 
-- SafeMultiChainSigAccountV1 / V2: [getUserOperationEip712Hash](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeMultiChainSigAccount.ts#L297)
-- SafeAccountV0_3_0: [getUserOperationEip712Hash](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_3_0.ts#L169)
-- SafeAccountV0_2_0: [getUserOperationEip712Hash](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_2_0.ts#L187)
+- SafeMultiChainSigAccountV1 / V2: [getUserOperationEip712Hash](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeMultiChainSigAccount.ts#L311)
+- SafeAccountV0_3_0: [getUserOperationEip712Hash](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_3_0.ts#L169)
+- SafeAccountV0_2_0: [getUserOperationEip712Hash](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_2_0.ts#L187)
 
 ### getUserOperationEip712Data
 
@@ -388,9 +388,9 @@ On `SafeAccountV0_2_0` (EntryPoint v0.6), `userOperation` is a `UserOperationV6`
 
 #### Source code
 
-- SafeMultiChainSigAccountV1 / V2: [getUserOperationEip712Data](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeMultiChainSigAccount.ts#L335)
-- SafeAccountV0_3_0: [getUserOperationEip712Data](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_3_0.ts#L203)
-- SafeAccountV0_2_0: [getUserOperationEip712Data](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccountV0_2_0.ts#L221)
+- SafeMultiChainSigAccountV1 / V2: [getUserOperationEip712Data](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeMultiChainSigAccount.ts#L349)
+- SafeAccountV0_3_0: [getUserOperationEip712Data](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_3_0.ts#L203)
+- SafeAccountV0_2_0: [getUserOperationEip712Data](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccountV0_2_0.ts#L221)
 
 ### formatEip712SignaturesToUseroperationSignature
 
@@ -476,4 +476,4 @@ userOperation.signature = formatedSig;
 On the Safe Unified Account, signatures always use the multichain encoding: pass `{ isMultiChainSignature: true }` as `overrides`. See [Manual EIP-712 signing for a single UserOperation](/wallet/abstractionkit/safe-unified-account#manual-eip-712-signing-for-a-single-useroperation).
 
 #### Source code
-[formatEip712SignaturesToUseroperationSignature](https://github.com/candidelabs/abstractionkit/blob/v2.1.0/src/account/Safe/SafeAccount.ts#L553)
+[formatEip712SignaturesToUseroperationSignature](https://github.com/candidelabs/abstractionkit/blob/v2.3.0/src/account/Safe/SafeAccount.ts#L560)

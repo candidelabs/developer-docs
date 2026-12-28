@@ -46,7 +46,7 @@ There are **no breaking API changes**. Your existing RPC calls work as before. O
 
 ## Candide Paymaster v4 contract addresses
 
-If your app reads the paymaster address from the API, it picks up the new address automatically. If you use AbstractionKit’s [`decodeTokenQuote`](/wallet/abstractionkit/paymaster/#decodetokenquote), check that your SDK recognizes v4 addresses. AbstractionKit v2.1.0 omits them from its built-in list.
+If your app reads the paymaster address from the API, it picks up the new address automatically. If you use AbstractionKit’s [`decodeTokenQuote`](/wallet/abstractionkit/paymaster/#decodetokenquote), upgrade to AbstractionKit v2.3.0 or later, which recognizes the v4 addresses.
 
 **If your app hardcodes a paymaster address**, replace it with the v4 address for your current EntryPoint version. Check your allowlists and any code that sets the spender for ERC-20 approvals.
 
