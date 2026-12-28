@@ -2,7 +2,7 @@
 slug: july-update
 title: "July Updates: Unified API, P2P Mempool Access"
 description: Candide unifies its API endpoints for both the Bundler and the Paymaster, and opens access to the Unified mempool on Ethereum, Arbitrum and Optimism.
-image: "/img/posters/atelier-meta.png"
+image: "/img/posters/candide-meta.jpg"
 authors: [marc]
 tags: [unified-api,bundler,paymaster]
 ---

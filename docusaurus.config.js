@@ -227,7 +227,7 @@ const config = {
         disableSwitch: true,
         respectPrefersColorScheme: false,
       },
-      image: 'img/posters/atelier-meta.png',
+      image: 'img/posters/candide-meta.jpg',
       metadata: [{
         name:
           'twitter:card',

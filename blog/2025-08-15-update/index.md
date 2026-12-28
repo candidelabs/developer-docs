@@ -2,7 +2,7 @@
 slug: august-update
 title: "Safe Recovery SDK, New Status Page & Enhanced Analytics"
 description: New Safe Recovery SDK for seamless account recovery, comprehensive status page for API monitoring, and enhanced analytics dashboard with detailed usage insights.
-image: "/img/posters/atelier-meta.png"
+image: "/img/posters/candide-meta.jpg"
 authors: [marc]
 tags: [safe-recovery,sdk,status-page,analytics,monitoring]
 ---

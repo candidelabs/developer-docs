@@ -2,7 +2,7 @@
 slug: entrypoint-v09-support
 title: "EntryPoint v0.9 Support: Bundler & SDK"
 description: Candide adds support for EntryPoint v0.9, bringing parallelizable paymaster signing, block-based validity ranges, and flexible initCode handling to the Voltaire Bundler and AbstractionKit SDK.
-image: "/img/posters/atelier-meta.png"
+image: "/img/posters/candide-meta.jpg"
 authors: [marc]
 tags: [bundler, sdk, eip-7702]
 ---
