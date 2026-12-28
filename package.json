@@ -6,7 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "prebuild": "npm run test:gas-policy-examples && node scripts/refresh-forwarding-routes.mjs --if-configured",
-    "build": "docusaurus build && node scripts/fix-markdown-links.js && node scripts/compact-markdown-tables.js && node scripts/check-page-sizes.js",
+    "build": "docusaurus build && node scripts/share-cards.mjs && node scripts/fix-markdown-links.js && node scripts/compact-markdown-tables.js && node scripts/check-page-sizes.js",
     "test:markdown-links": "node --test scripts/fix-markdown-links.test.js",
     "test:markdown-tables": "node --test scripts/compact-markdown-tables.test.js",
     "swizzle": "docusaurus swizzle",
@@ -36,7 +36,10 @@
   "devDependencies": {
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/module-type-aliases": "3.10.2",
+    "@fontsource/dm-sans": "^5.2.8",
     "@tailwindcss/postcss": "^4.3.1",
+    "satori": "^0.18.0",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.3.1",
     "typescript": "^6.0.3"
   },
