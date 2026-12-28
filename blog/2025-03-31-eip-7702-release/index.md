@@ -2,7 +2,7 @@
 slug: eip-7702-support
 title: Upgrade EOAs to Smart Accounts with EIP-7702
 description: Candide add support for EIP-7702, enabling Externally Owned Accounts (EOAs) to act like smart contracts with advanced features like gas sponsorship, transaction batching, and permissions.
-image: "/img/posters/atelier-meta.png"
+image: "/img/posters/candide-meta.jpg"
 authors: [marc]
 tags: [bundler,sdk,paymaster]
 ---

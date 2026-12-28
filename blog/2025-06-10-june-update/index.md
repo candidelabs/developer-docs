@@ -2,7 +2,7 @@
 slug: june-updates
 title: "June Updates: Transaction Previews, Debugging"
 description: Candide releases Transaction Previews with Tenderly, Worldchain support, and 3x improvement to API speed and performance.
-image: "/img/posters/atelier-meta.png"
+image: "/img/posters/candide-meta.jpg"
 authors: [marc]
 tags: [userop-debugging,worldchain-support,transaction preview]
 ---
