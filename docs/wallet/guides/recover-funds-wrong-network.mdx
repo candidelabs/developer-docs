@@ -1,0 +1,155 @@
+---
+title: Recover Funds Sent to a Safe on the Wrong Network
+description: Sent USDT to a Safe smart account on the wrong chain? Deploy the account at the same address on that EVM network and move the funds out.
+keywords: [wrong network, wrong chain, recover USDT, Safe smart account, undeployed account, same address different chain, ERC-4337, BNB Smart Chain, Polygon, createProxyWithNonce]
+---
+
+# Recover Funds Sent to a Safe on the Wrong Network
+
+A user withdraws USDT from an exchange, picks the wrong network, and the tokens land at their Safe smart account address on a chain where the account was never deployed.
+
+The funds aren't lost. You can deploy the account at the same address on that chain, and its owner can then move them.
+
+:::info Using a wallet, not building one?
+Send this page to your wallet's support team, with your account address and the network you used. Never share your recovery phrase or private key with anyone, including support.
+:::
+
+## Before You Start
+
+You can recover the funds if:
+
+- The network is EVM-compatible and has the same [Safe contracts](/wallet/technical-reference/deployments/).
+- An **original** owner can still sign. The account is deployed with the owners it was created with, even if they changed later.
+
+Then pick a path:
+
+- **[Path A](#path-a-your-app-has-the-signer):** your app has the user's signer. One sponsored operation deploys the account and moves the funds.
+- **[Path B](#path-b-you-only-have-the-address):** you only have the account's address. Anyone deploys it, then the owner withdraws.
+
+To sponsor gas on a mainnet, create a [gas policy](/instagas/gas-policies/) for that network.
+
+## Path A: Your App Has the Signer
+
+Rebuild the account with the same class, owners and options you created it with. Its first operation on the new network deploys it and sends the tokens.
+
+The example signs with a private key to stay short. Use your app's own [signing method](/wallet/guides/signing/).
+
+<details>
+<summary>Full example: recover.ts</summary>
+
+```ts title="recover.ts"
+import {
+  SafeMultiChainSigAccountV1 as SafeAccount,
+  Erc7677Paymaster,
+  createCallData,
+  getFunctionSelector,
+} from "abstractionkit";
+
+// The network where the funds landed, not the account's home network
+const chainId = BigInt(process.env.CHAIN_ID as string);
+const nodeUrl = process.env.NODE_URL as string;
+const candideUrl = `https://api.candide.dev/public/v4/${chainId}`;
+const sponsorshipPolicyId = process.env.SPONSORSHIP_POLICY_ID;
+
+const accountAddress = process.env.ACCOUNT_ADDRESS as string;
+const ownerAddress = process.env.OWNER_ADDRESS as string;
+const ownerPrivateKey = process.env.OWNER_PRIVATE_KEY as string;
+const tokenAddress = process.env.TOKEN_ADDRESS as string;
+const recipient = process.env.RECIPIENT as string;
+const amount = BigInt(process.env.AMOUNT as string); // in the token's smallest unit
+
+// Same class, owners and overrides as when the account was created
+const smartAccount = (await SafeAccount.isDeployed(accountAddress, nodeUrl))
+  ? new SafeAccount(accountAddress)
+  : SafeAccount.initializeNewAccount([ownerAddress], {
+      c2Nonce: BigInt(process.env.C2_NONCE ?? "0"),
+    });
+
+// Stop here if any input is different
+if (smartAccount.accountAddress.toLowerCase() !== accountAddress.toLowerCase()) {
+  throw new Error(`These inputs give ${smartAccount.accountAddress}, not ${accountAddress}`);
+}
+
+const transfer = {
+  to: tokenAddress,
+  value: 0n,
+  data: createCallData(
+    getFunctionSelector("transfer(address,uint256)"),
+    ["address", "uint256"],
+    [recipient, amount],
+  ),
+};
+
+const userOperation = await smartAccount.createUserOperation([transfer], nodeUrl, candideUrl);
+
+const paymaster = new Erc7677Paymaster(candideUrl);
+const { userOperation: sponsored } = await paymaster.createPaymasterUserOperation(
+  smartAccount,
+  userOperation,
+  candideUrl,
+  sponsorshipPolicyId ? { sponsorshipPolicyId, policyId: sponsorshipPolicyId } : {},
+);
+
+sponsored.signature = smartAccount.signUserOperation(sponsored, [ownerPrivateKey], chainId);
+const response = await smartAccount.sendUserOperation(sponsored, candideUrl);
+const receipt = await response.included();
+console.log("Success:", receipt?.success, receipt?.receipt.transactionHash);
+```
+
+</details>
+
+**If the address doesn't match, stop.** One of the inputs is different, most often the salt (`c2Nonce`). AbstractionKit uses `0` by default, and other SDKs use their own. Tether's WDK uses `0x69b348339eea4ed93f9d11931c3b894c8f9d8c7663a053024b11cb7eb4e5a1f6`. If you can't find the difference, use Path B.
+
+## Path B: You Only Have the Address
+
+Repeat the factory call that created the account.
+
+1. **Find the `userOpHash`.** Open the account's deployment transaction in a block explorer and copy it from the `AccountDeployed` event.
+2. **Get the factory call and simulate it.** The script below prints `factory` and `factoryData`, and stops if they would deploy a different address. It needs EntryPoint v0.7 or later.
+3. **Deploy.** Send `factoryData` to `factory` from any wallet, or as a [sponsored operation](/wallet/guides/send-gasless-tx/) from any smart account. The sender gets no rights over the user's account.
+4. **Withdraw.** The owner sends the tokens. The Path A script also works for an account that is already deployed.
+
+<details>
+<summary>Full example: deploy-from-original.ts</summary>
+
+```ts title="deploy-from-original.ts"
+import { Bundler, sendJsonRpcRequest } from "abstractionkit";
+
+const accountAddress = process.env.ACCOUNT_ADDRESS as string;
+const homeBundler = new Bundler(`https://api.candide.dev/public/v4/${process.env.HOME_CHAIN_ID}`);
+
+const original = await homeBundler.getUserOperationByHash(process.env.USER_OP_HASH as string);
+if (original == null || !("factory" in original.userOperation)) {
+  throw new Error("UserOperation not found, or not EntryPoint v0.7 or later");
+}
+const { sender, factory, factoryData } = original.userOperation;
+if (sender.toLowerCase() !== accountAddress.toLowerCase() || !factory || !factoryData) {
+  throw new Error("This UserOperation didn't deploy the account");
+}
+
+// Simulate on the network where the funds are: it must return the same address
+const result = await sendJsonRpcRequest(process.env.NODE_URL as string, "eth_call", [
+  { to: factory, data: factoryData },
+  "latest",
+]);
+const predicted = `0x${String(result).slice(-40)}`;
+
+if (predicted.toLowerCase() !== accountAddress.toLowerCase()) {
+  throw new Error(`Would deploy ${predicted}, not ${accountAddress}. Don't send it.`);
+}
+console.log({ factory, factoryData });
+```
+
+</details>
+
+:::warning
+Don't use Safe's [recovery deployment guide](https://docs.safe.global/advanced/cli-guides/recovery-safe-deployment) for these accounts. It leaves out the 4337 module setup, so it deploys a different address.
+:::
+
+## Prevent It
+
+The better fix is a deposit address that doesn't depend on the user picking the right network.
+
+With a Forwarding Address, you show one address. Users send USDT or USDC from any [supported chain](/forwarding-address/supported-chains-and-tokens/), and the funds arrive in their account on your chain. Teams that use it have cut wrong-network support tickets to near zero.
+
+[Add a Forwarding Address to your app](/forwarding-address/overview/)
