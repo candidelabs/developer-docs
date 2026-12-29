@@ -19,12 +19,12 @@ Send this page to your wallet's support team, with your account address and the 
 You can recover the funds if:
 
 - The network is EVM-compatible and has the same [Safe contracts](/wallet/technical-reference/deployments/).
-- An **original** owner can still sign. The account is deployed with the owners it was created with, even if they changed later.
+- Enough **original** owners can still sign to meet the **original** threshold. The account is deployed with the owners and threshold it was created with, even if they changed later.
 
 Then pick a path:
 
 - **[Path A](#path-a-your-app-has-the-signer):** your app has the user's signer. One sponsored operation deploys the account and moves the funds.
-- **[Path B](#path-b-you-only-have-the-address):** you only have the account's address. Anyone deploys it, then the owner withdraws.
+- **[Path B](#path-b-you-only-have-the-address):** you only have the account's address. Anyone deploys it, then the original owners withdraw.
 
 To sponsor gas on a mainnet, create a [gas policy](/instagas/gas-policies/) for that network.
 
@@ -32,7 +32,7 @@ To sponsor gas on a mainnet, create a [gas policy](/instagas/gas-policies/) for 
 
 Rebuild the account with the same class, owners and options you created it with. Its first operation on the new network deploys it and sends the tokens.
 
-The example signs with a private key to stay short. Use your app's own [signing method](/wallet/guides/signing/).
+The example is for a single-owner account and signs with a private key to stay short. In your app, sign with [your own signers](/wallet/abstractionkit/safe-account-signing/#signuseroperationwithsigners). For several owners, also pass the original `threshold` and collect enough signatures: see [Multisig](/wallet/guides/multisig/).
 
 <details>
 <summary>Full example: recover.ts</summary>
@@ -107,7 +107,7 @@ Repeat the factory call that created the account.
 1. **Find the `userOpHash`.** Open the account's deployment transaction in a block explorer and copy it from the `AccountDeployed` event.
 2. **Get the factory call and simulate it.** The script below prints `factory` and `factoryData`, and stops if they would deploy a different address. It needs EntryPoint v0.7 or later.
 3. **Deploy.** Send `factoryData` to `factory` from any wallet, or as a [sponsored operation](/wallet/guides/send-gasless-tx/) from any smart account. The sender gets no rights over the user's account.
-4. **Withdraw.** The owner sends the tokens. The Path A script also works for an account that is already deployed.
+4. **Withdraw.** The original owners sign a transfer of the tokens. The Path A script also works for an account that is already deployed.
 
 <details>
 <summary>Full example: deploy-from-original.ts</summary>
