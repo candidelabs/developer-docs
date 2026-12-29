@@ -20,9 +20,9 @@ You need a team API key and a forwarder policy's bearer token. Both are self-ser
 
 ## Stop Wrong-Network Deposits
 
-Exchanges offer the same token on several networks, and users pick the wrong one. A warning on the deposit screen doesn't stop that. With a Forwarding Address, any chain you accept is a right answer: the funds still arrive on yours. Teams that use it have cut wrong-network support tickets to near zero.
+Exchanges offer the same token on several networks, and users pick the wrong one. A warning on the deposit screen doesn't stop that. With a Forwarding Address, they can use any chain that has a [supported route](./supported-chains-and-tokens.mdx) for that token to yours, and the funds still arrive. Teams that use it have cut wrong-network support tickets to near zero.
 
-Accept every chain your users are likely to withdraw from, not only your own. A deposit in an unsupported token isn't forwarded, but it can be [withdrawn from the forwarding address](./integration-guide.mdx#fund-recovery). A deposit on an unsupported EVM chain can be recovered too, because the forwarding address can be deployed there at the same address: [contact us](https://www.candide.dev/contact).
+Accept every supported chain your users are likely to withdraw from, not only your own, and tell them not to send on any other. A deposit in an unsupported token isn't forwarded, but it can be [withdrawn from the forwarding address](./integration-guide.mdx#fund-recovery). If a deposit lands on an unsupported EVM chain, [contact us](https://www.candide.dev/contact): it may be recoverable if we can deploy our contracts there.
 
 Did a user send funds straight to their own Safe account on the wrong network, without a Forwarding Address? See [Recover Funds Sent to a Safe on the Wrong Network](/wallet/guides/recover-funds-wrong-network/).
 
