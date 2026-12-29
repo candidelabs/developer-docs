@@ -644,6 +644,11 @@ const sidebars = {
         },
         {
           type: "doc",
+          id: "wallet/guides/recover-funds-wrong-network",
+          label: "Recover Wrong-Network Funds"
+        },
+        {
+          type: "doc",
           id: "wallet/guides/walkaway-guide",
           label: "Run Without Candide"
         },
