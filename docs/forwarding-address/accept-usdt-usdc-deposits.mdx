@@ -1,6 +1,6 @@
 ---
 title: "Accept USDT and USDC Deposits from Any Supported Chain"
-description: "Generate one deposit address with an API, accept USDT or USDC on any supported chain, and receive the funds on a single destination chain. Server-side JavaScript example."
+description: "Stop users losing deposits on the wrong network. Generate one deposit address with an API, accept USDT or USDC on any supported chain, and receive it on yours."
 keywords:
   - accept USDT deposits
   - accept USDC deposits
@@ -8,6 +8,8 @@ keywords:
   - smart deposit address
   - universal deposit address
   - cross-chain deposit
+  - wrong network deposit
+  - wrong chain deposit
 ---
 
 # Accept USDT and USDC Deposits from Any Supported Chain
@@ -15,6 +17,14 @@ keywords:
 Create one [Forwarding Address](./overview.mdx) per user with a single API call. The user sends USDT or USDC to it on any supported chain, and the funds are forwarded to that user's address on the destination chain you chose.
 
 You need a team API key and a forwarder policy's bearer token. Both are self-serve: see [Getting Access](./integration-guide.mdx#getting-access). Run the code below on your server, because the bearer token must not reach the browser.
+
+## Stop Wrong-Network Deposits
+
+Exchanges offer the same token on several networks, and users pick the wrong one. A warning on the deposit screen doesn't stop that. With a Forwarding Address, any chain you accept is a right answer: the funds still arrive on yours. Teams that use it have cut wrong-network support tickets to near zero.
+
+Accept every chain your users are likely to withdraw from, not only your own. A deposit in an unsupported token isn't forwarded, but it can be [withdrawn from the forwarding address](./integration-guide.mdx#fund-recovery). A deposit on an unsupported EVM chain can be recovered too, because the forwarding address can be deployed there at the same address: [contact us](https://www.candide.dev/contact).
+
+Did a user send funds straight to their own Safe account on the wrong network, without a Forwarding Address? See [Recover Funds Sent to a Safe on the Wrong Network](/wallet/guides/recover-funds-wrong-network/).
 
 ## 1. Choose What to Accept
 
