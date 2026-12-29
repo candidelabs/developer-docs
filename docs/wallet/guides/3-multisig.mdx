@@ -209,7 +209,8 @@ async function main(): Promise<void> {
     let userOperation = await smartAccount.createUserOperation(
         [transaction1, transaction2],
         jsonRpcNodeProvider,
-        bundlerUrl
+        bundlerUrl,
+        { expectedSigners: [ownerPublicAddress1, ownerPublicAddress2] } // Owners who will sign, so gas covers every signature
     )
 
     // Get paymaster data to sponsor the transaction
@@ -313,7 +314,8 @@ const addOwnerTxs = await smartAccount.createAddOwnerWithThresholdMetaTransactio
 let userOperation = await smartAccount.createUserOperation(
     addOwnerTxs,
     jsonRpcNodeProvider,
-    bundlerUrl
+    bundlerUrl,
+    { expectedSigners: [ownerPublicAddress1, ownerPublicAddress2] } // Owners who will sign, so gas covers every signature
 );
 
 // Sign with existing owners (2/2 required)
@@ -344,7 +346,8 @@ const removeOwnerTx = await smartAccount.createRemoveOwnerMetaTransaction(
 let userOperation = await smartAccount.createUserOperation(
     [removeOwnerTx],
     jsonRpcNodeProvider,
-    bundlerUrl
+    bundlerUrl,
+    { expectedSigners: [ownerPublicAddress1, ownerPublicAddress2] } // Owners who will sign, so gas covers every signature
 );
 
 // Sign with required owners (current threshold)
@@ -375,7 +378,8 @@ const swapOwnerTxs = await smartAccount.createSwapOwnerMetaTransactions(
 let userOperation = await smartAccount.createUserOperation(
     swapOwnerTxs, // Array of meta-transactions
     jsonRpcNodeProvider,
-    bundlerUrl
+    bundlerUrl,
+    { expectedSigners: [ownerPublicAddress1, ownerPublicAddress2] } // Owners who will sign, so gas covers every signature
 );
 
 // Sign with existing owners

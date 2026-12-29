@@ -32,7 +32,7 @@ To sponsor gas on a mainnet, create a [gas policy](/instagas/gas-policies/) for 
 
 Rebuild the account with the same class, owners and options you created it with. Its first operation on the new network deploys it and sends the tokens.
 
-The example is for a single-owner account and signs with a private key to stay short. In your app, sign with [your own signers](/wallet/abstractionkit/safe-account-signing/#signuseroperationwithsigners). For several owners, also pass the original `threshold` and collect enough signatures: see [Multisig](/wallet/guides/multisig/).
+The example is for a single-owner account and signs with a private key to stay short. In your app, sign with [your own signers](/wallet/abstractionkit/safe-account-signing/#signuseroperationwithsigners). For several owners, also pass the original `threshold`, list the owners who will sign as `expectedSigners` in `createUserOperation`, and collect their signatures: see [Multisig](/wallet/guides/multisig/).
 
 <details>
 <summary>Full example: recover.ts</summary>
